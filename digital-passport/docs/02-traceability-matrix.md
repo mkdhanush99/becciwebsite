@@ -2,6 +2,8 @@
 
 Source of truth: PRD v1.0 (28 Nov 2026). PRD §19 IDs are kept. Sub-IDs (e.g. `REG-01.3`) are added so every bullet in the PRD has one row. "Ref" columns note where the client's two reference images agree (✓), add (+) or conflict (⚠) — conflicts are resolved in doc 07.
 
+**Round 2 update (29 Nov 2026):** every row marked D now has frames in Figma. Frame node IDs, journeys and responsive treatment per screen are in doc 13, acceptance evidence for privacy rules in doc 12 §4. Rows previously listing screens P, Q, S, T, U are now designed.
+
 Design status: **D** = designed in Figma (P0) · **A** = architecture/placeholder only (P1) · **X** = deferred, not shown as working (P2) · **N** = explicitly not in MVP.
 
 ## Registration (PRD §3)

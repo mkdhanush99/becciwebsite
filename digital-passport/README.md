@@ -1,6 +1,6 @@
 # BECCI Digital Passport — design-stage workspace
 
-**Status:** Design stage. Awaiting client approval. No backend, no frontend build and no deployment have started.
+**Status:** Design round 2 complete — 70/70 P0 screens, 16 connected journeys. Awaiting client approval. No backend, no frontend build and no deployment have started.
 
 This folder holds the Digital Passport product documents only. It is separate from the approved public website: nothing here is imported by `src/`, `public/`, `server/` or the Astro build, and no website file was changed.
 
@@ -22,6 +22,10 @@ https://www.figma.com/design/y1VDrC77dlWtHoWtphn4qO
 | 07 | [Conflicts and open client decisions](docs/07-open-decisions.md) | Contradictions between sources, proposed resolutions, questions for BECCI |
 | 08 | [Technical architecture proposal](docs/08-architecture-proposal.md) | Discovery only. Not approved, not implemented |
 | 09 | [Client review package](docs/09-client-review-package.md) | What BECCI is asked to approve, and the sign-off record |
+| 10 | [Critical audit](docs/10-audit.md) | Round 1 audit, blockers and fixes |
+| 11 | [Decision register](docs/11-decision-register.md) | Source-of-truth conflicts with status (Confirmed / Proposed / Awaiting BECCI) |
+| 12 | [QA report](docs/12-qa-report.md) | Automated checks, persona critique, privacy, accessibility, responsive, prototype |
+| 13 | [Coverage matrix](docs/13-coverage-matrix.md) | Every P0 screen ID → Figma frame → journey |
 
 ## Source order (from the master brief)
 

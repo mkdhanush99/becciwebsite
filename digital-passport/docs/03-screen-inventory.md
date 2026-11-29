@@ -139,4 +139,4 @@ All C–F screens share the onboarding shell: phase rail, "Step n of N" for this
 | U6 | Audit log | Df, Em |
 | U7 (new) | Admin users and roles | Df, Pr |
 
-**Count:** 74 P0 screens/screen-variants (excluding P1 R1–R5). With the 12 state keys and 2 core breakpoints, the full specification is a state matrix, not 74 × 24 separate drawings: shared states are designed once on the component and shown in context on page 15.
+**Count (corrected in round 2):** 70 P0 screen IDs (excluding P1 R1–R5). Round 1 stated 74 in error. Figma frame mapping: doc 13. With the 12 state keys and 2 core breakpoints, the full specification is a state matrix, not 74 × 24 separate drawings: shared states are designed once on the component and shown in context on page 15.
