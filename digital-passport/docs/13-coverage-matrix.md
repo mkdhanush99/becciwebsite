@@ -76,3 +76,33 @@ D = desktop 1440 · M = mobile 390 · R = responsive variant (page 14) · J = pr
 - **93** screen frames on pages 05–13.
 - **11** responsive variants.
 - **74** prototype frames on page 15, with **164** links, **30** back actions and **16** flows.
+
+## Round 3 — every screen has both device variants
+
+Added 54 frames. Each was converted from its counterpart, reusing the same components; nothing was redrawn from scratch.
+
+| Page | Desktop added (from mobile-only) | Mobile added (from desktop-only) |
+|---|---|---|
+| 05 | A0 30:655 · A3-D 30:730 · A5 30:809 | A2-R 30:921 · B2 30:1002 |
+| 06 | C2 31:591 · C3 31:734 · D2 31:867 · D3 31:992 · E2 31:1124 · E3 31:1290 · F2 31:1456 | C1 31:1577 · D1 31:1687 · E1 31:1763 · F1 31:1861 |
+| 07 | G1 34:847 · G3 34:998 · G4 34:1167 · G6 34:1334 | G2 34:1480 · Business home 34:1613 · G5 34:1789 (table → cards) |
+| 08 | H3 37:1123 · H4 37:1428 · I1 37:1713 · K1 37:1981 · L2 37:2249 · M1 37:2537 | H1 37:2816 (list) · H2 37:3004 (full-screen task) · J1 37:3155 · L1 37:3257 (2-col grid) |
+| 09 | O3 37:3838 · O4 37:4101 | O1–O2 37:4388 · N1 list 37:4547 |
+| 10 | P3 39:834 (dialog) · Q1 form 39:994 · Q1 sent 39:1071 | P1 39:1087 · P2 39:1328 (mode sheet) · Q2 list 39:1394 |
+| 11 | S2 student 40:1677 · S3 40:2127 · S2-Pr gate 40:2586 · not available 40:2612 · S4 dialog 40:2633 · S5 dialog 40:2745 | S0 41:3057 · S1 41:3380 · S6 41:3599 |
+| 12 | T3 44:766 · T4 44:992 · R0 44:1225 | T2 44:1450 |
+| 13 | — | U2 read-only 44:2012 · "larger screen needed" 44:2087 (admin actions are tablet and desktop only) |
+
+**Prototype (page 15, rebuilt):**
+
+| Set | Frames |
+|---|---|
+| Desktop | 77 |
+| Mobile | 71 |
+
+| Wiring | Count |
+|---|---|
+| Content links (click and timed) | 237 |
+| Navigation links (sidebar, mobile tab bar, admin sidebar on every frame) | 496 |
+| Back actions | 70 |
+| Named flows | 30: "D1"–"D16" desktop, "M1"–"M14" mobile |

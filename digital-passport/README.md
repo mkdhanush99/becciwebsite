@@ -1,6 +1,6 @@
 # BECCI Digital Passport — design-stage workspace
 
-**Status:** Design round 2 complete — 70/70 P0 screens, 16 connected journeys. Awaiting client approval. No backend, no frontend build and no deployment have started.
+**Status:** Design round 2 complete — 70/70 P0 screens on desktop and mobile, 30 connected prototype flows (16 desktop, 14 mobile). Awaiting client approval. No backend, no frontend build and no deployment have started.
 
 This folder holds the Digital Passport product documents only. It is separate from the approved public website: nothing here is imported by `src/`, `public/`, `server/` or the Astro build, and no website file was changed.
 

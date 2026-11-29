@@ -63,7 +63,7 @@
 
 The rules are defined on page 14 and drawn at 360, 430, 768, 1024 and 1920 for the Passport, plus registration (768/360), dashboard (768) and admin (1024).
 
-**Not drawn:** mobile frames for some desktop-first screens (P1, P2, S0, S1, S6, T2, G2, G5, H1, H2, J1, L1, O1–O2, B2, A2-R) and desktop frames for some mobile-first screens. Their behaviour follows the page 14 rules (tables become cards, drawers become full-screen tasks, dialogs become sheets). This is the main remaining production-design task before handover.
+**Round 3:** every P0 screen now has both a desktop 1440 and a mobile 390 frame (54 added; doc 13). Admin on phones is limited to read-only search by design.
 
 ## 6. Accessibility review
 
@@ -82,7 +82,7 @@ The rules are defined on page 14 and drawn at 360, 430, 768, 1024 and 1920 for t
 
 ## 7. Prototype test results
 
-- All 164 reactions resolve (programmatic check).
+- Round 3: 237 content links, 496 navigation links and 70 back actions across 148 frames. 30 flows (16 desktop, 14 mobile). All targets resolve.
 - Each flow starts at its named frame and reaches its end screen without a dead end. Back arrows and "Back" buttons use the Back action.
 - Simulated actions (send enquiry, send reply, publish master data, PDF generation) are labelled in the screen copy as simulated or sample.
 - **Not done:** clicking through in Figma's Present mode. That needs the Figma desktop or web app; please run it once while reviewing.
@@ -90,7 +90,7 @@ The rules are defined on page 14 and drawn at 360, 430, 768, 1024 and 1920 for t
 ## 8. Known limitations and open issues
 
 1. Saved Mobbin CRED collection not accessible from this connection. The CRED iOS catalogue was used instead (Q22).
-2. Prototype frames on page 15 are copies. Edits made to source screens after cloning (G3 link wrap, U4 column widths) are not reflected in the copies. Re-clone before the client presentation if those screens change again.
+2. Prototype frames on page 15 are copies, re-cloned in round 3 from the current screens. Re-clone if source screens change again.
 3. The QR is an illustrative pattern, not a scannable code.
 4. Telugu layout sample not drawn (Q12).
 5. Completion weights (T2) are a proposal.
