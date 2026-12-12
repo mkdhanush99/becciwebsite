@@ -5,11 +5,12 @@ export interface Photo { src: string; alt: string }
 const img = (n: string) => `/images/home/${n}`;
 
 export const photos = {
-  bahujan: { src: img('bahujan'), alt: 'A group of Indian professionals in conversation in a bright modern atrium' },
-  entrepreneurs: { src: img('entrepreneurs'), alt: 'A woman entrepreneur reviewing fabric samples with a younger colleague in her design studio' },
-  chamber: { src: img('chamber'), alt: 'Business leaders in discussion around a boardroom table' },
-  commerce: { src: img('commerce'), alt: 'Two business owners shaking hands across a table in a business lounge' },
-  industry: { src: img('industry'), alt: 'A plant director and an engineer discussing production in a modern factory' },
+  // The BECCI story: one entrepreneur at five stages of his journey (client-supplied, Dec 2026).
+  beginning: { src: img('story-1-beginning'), alt: 'A young entrepreneur sketching his first business plan at a desk by a window overlooking a highway flyover' },
+  enterprise: { src: img('story-2-enterprise'), alt: 'The entrepreneur with a tablet beside a container truck at his new logistics yard' },
+  collaboration: { src: img('story-3-collaboration'), alt: 'The entrepreneur in a suit planning routes on a map of India in a boardroom' },
+  commerce: { src: img('story-4-commerce'), alt: 'The entrepreneur in a hard hat signing off cargo at a port with cranes and container trucks' },
+  impact: { src: img('story-5-impact'), alt: 'The entrepreneur walking through his glass office above a fleet of container trucks' },
 } satisfies Record<string, Photo>;
 
 export const PHOTO_NOTE = 'The photographs on the homepage cards are illustrative images created with AI. They do not show real BECCI members, staff or events.';

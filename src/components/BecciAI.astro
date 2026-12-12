@@ -6,7 +6,7 @@
 <div class="bai" data-bai>
   <button class="bai__fab" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="bai-panel" data-bai-open>
     <span class="bai__fab-ring" aria-hidden="true"></span>
-    <img class="bai__fab-ic" src="/brand/becci-symbol-white.svg" alt="" width="34" height="17" decoding="async" />
+    <img class="bai__fab-ic" src="/brand/becci-symbol-navy.svg" alt="" width="34" height="17" decoding="async" />
     <span class="bai__fab-l">BECCI <b>AI</b></span>
   </button>
 
@@ -51,22 +51,22 @@
   .bai { --bai-navy: #0A2352; --bai-mid: #061638; --bai-gold: #C6A15B; --bai-gold-d: #A9874C; --bai-ivory: #F7F5EF; --bai-tint: #e9edf4; font-family: var(--font-body); }
   .bai__fab { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 70; isolation: isolate; overflow: hidden;
     display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 70px; height: 70px; padding: 0; border-radius: 50%;
-    border: 1px solid rgb(255 255 255 / 28%); color: #fff; cursor: pointer;
-    background: linear-gradient(145deg, rgb(255 255 255 / 22%), rgb(255 255 255 / 4%) 45%, rgb(198 161 91 / 14%)), rgb(10 35 82 / 62%);
-    -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%);
-    box-shadow: 0 14px 34px -12px rgb(6 22 56 / 60%), inset 0 1px 0 rgb(255 255 255 / 45%), inset 0 -10px 18px -10px rgb(198 161 91 / 45%), 0 0 0 1px rgb(198 161 91 / 35%);
+    border: 1px solid rgb(255 244 214 / 55%); color: #061638; cursor: pointer;
+    /* Champagne gold, the same as the Join as a Member button, with a soft metallic light from the top. */
+    background: linear-gradient(155deg, #E2C68C 0%, #C6A15B 48%, #A9874C 100%);
+    box-shadow: 0 14px 30px -12px rgb(6 22 56 / 55%), inset 0 1px 0 rgb(255 250 235 / 70%), inset 0 -8px 14px -8px rgb(122 92 34 / 45%);
     transition: transform 220ms cubic-bezier(.34,1.56,.64,1), box-shadow 220ms, opacity 200ms, translate 260ms cubic-bezier(.2,.8,.2,1); }
-  .bai__fab::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: radial-gradient(70% 45% at 35% 12%, rgb(255 255 255 / 45%), transparent 70%); pointer-events: none; }
+  .bai__fab::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: radial-gradient(70% 45% at 35% 12%, rgb(255 252 240 / 55%), transparent 70%); pointer-events: none; }
   .bai__fab::after { content: ""; position: absolute; top: -40%; left: -60%; width: 40%; height: 180%; z-index: -1; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 35%), transparent); transform: rotate(20deg); animation: bai-sheen 4.5s ease-in-out infinite; pointer-events: none; }
   @keyframes bai-sheen { 0%, 60% { left: -60%; } 85%, 100% { left: 130%; } }
-  .bai__fab:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 18px 38px -12px rgb(6 22 56 / 65%), inset 0 1px 0 rgb(255 255 255 / 55%), inset 0 -10px 18px -10px rgb(198 161 91 / 60%), 0 0 0 1px rgb(198 161 91 / 60%); }
+  .bai__fab:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 18px 36px -12px rgb(6 22 56 / 60%), inset 0 1px 0 rgb(255 250 235 / 80%), inset 0 -8px 14px -8px rgb(122 92 34 / 50%); }
   .bai__fab:active { transform: scale(0.94); }
-  .bai__fab:focus-visible { outline: 3px solid var(--bai-gold); outline-offset: 3px; }
-  .bai__fab-ic { width: 34px; height: auto; filter: drop-shadow(0 1px 2px rgb(6 22 56 / 50%)); animation: bai-breathe 3.2s ease-in-out infinite; }
+  .bai__fab:focus-visible { outline: 3px solid #061638; outline-offset: 3px; box-shadow: 0 0 0 6px #C6A15B; }
+  .bai__fab-ic { width: 34px; height: auto; filter: drop-shadow(0 1px 0 rgb(255 250 235 / 45%)); animation: bai-breathe 3.2s ease-in-out infinite; }
   @keyframes bai-breathe { 50% { transform: scale(1.08); } }
-  .bai__fab-l { font: 700 0.5625rem/1 var(--font-display, inherit); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; text-shadow: 0 1px 2px rgb(6 22 56 / 60%); }
-  .bai__fab-l b { color: var(--bai-gold); }
-  .bai__fab-ring { position: absolute; inset: -6px; border-radius: 50%; border: 1px solid rgb(198 161 91 / 45%); animation: bai-ring 3.2s ease-out infinite; pointer-events: none; }
+  .bai__fab-l { font: 700 0.5625rem/1 var(--font-display, inherit); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; color: #061638; }
+  .bai__fab-l b { color: #061638; }
+  .bai__fab-ring { position: absolute; inset: -6px; border-radius: 50%; border: 1px solid rgb(198 161 91 / 60%); animation: bai-ring 3.2s ease-out infinite; pointer-events: none; }
   @keyframes bai-ring { 0% { transform: scale(0.92); opacity: 0.9; } 70%, 100% { transform: scale(1.18); opacity: 0; } }
   .bai[data-open] .bai__fab, body:has(dialog[open]) .bai__fab { transform: scale(0.6); opacity: 0; pointer-events: none; }
   @media (max-width: 760px) { body:has(.m-cta:not([data-hide])) .bai__fab { translate: 0 -76px; } }

@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
-  site: 'https://example.invalid',
+  site: 'https://becci.in',
   trailingSlash: 'ignore',
   build: { format: 'directory' },
   integrations: [react()],

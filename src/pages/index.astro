@@ -9,7 +9,7 @@ import Illo from '../components/Illo.astro';
 import { schemeLogos } from '../data/scheme-logos';
 import { site, audiences, advisors, events, news, stats, story } from '../data/site';
 import { photos, srcset } from '../data/photos';
-import { opportunities, portals, CATEGORY_META, CATEGORY_ORDER, OBC_SCOPE_LABEL } from '../data/opportunities';
+import { opportunities, portals, OBC_SCOPE_LABEL } from '../data/opportunities';
 import { computeStatus, STATUS_LABEL, deadlineText, todayISO } from '../lib/status';
 
 const today = todayISO();
@@ -25,11 +25,11 @@ const featuredSchemes = ['pmegp', 'pm-mudra-yojana', 'nbcfdc-individual-loan-sch
 // with the letter, its meaning, the tile title and the story statement exactly as the client wrote them (data/site.ts `story`).
 // The infinity symbol sits on the two C tiles, joining Community and Commerce.
 const tilePhotos = [
-  { photo: photos.entrepreneurs, pos: '42% 40%' },
-  { photo: photos.chamber, pos: '52% 45%' },
-  { photo: photos.bahujan, pos: '50% 45%' },
-  { photo: photos.commerce, pos: '50% 40%' },
-  { photo: photos.industry, pos: '55% 40%' },
+  { photo: photos.beginning, pos: '45% 22%' },
+  { photo: photos.enterprise, pos: '55% 22%' },
+  { photo: photos.collaboration, pos: '48% 22%' },
+  { photo: photos.commerce, pos: '42% 22%' },
+  { photo: photos.impact, pos: '52% 22%' },
 ];
 const pillars = story.map((t, i) => ({ letter: t.letter, word: t.name, title: t.title, text: t.text, href: t.link.href, infinity: t.letter === 'C', ...tilePhotos[i] }));
 // Set in Samarkan (client's chosen face), which has no macron letters, so the words are written without them.
@@ -42,7 +42,7 @@ const answers = [
   { pillar: 'Discover', icon: 'search', q: 'What opportunities can I access?', a: 'Government schemes, tenders, scholarships, loans, jobs and apprenticeships, each checked against its official source and dated. No account needed.', status: 'Available now', href: '/opportunities', link: 'Open the opportunity finder' },
   { pillar: 'Develop', icon: 'services', q: 'What can BECCI do for my business?', a: 'Connect you with finance, registration, compliance and mentorship through providers and institutions BECCI is arranging.', status: 'Being set up', href: '/services', link: 'Tell us what you need' },
   { pillar: 'Connect', icon: 'community', q: 'Whom can I connect with?', a: 'Other entrepreneurs through the Women’s Wing, Youth Wing, sector committees, State chapters and events.', status: 'Being set up', href: '/wings', link: 'Wings, sectors and chapters' },
-  { pillar: 'Grow', icon: 'membership', q: 'How can I become part of BECCI?', a: 'Join as a member if your community is on the Central OBC list for your State or a State BC/OBC list, or partner with BECCI as an institution.', status: 'Request a call', href: '/membership', link: 'Membership and joining' },
+  { pillar: 'Grow', icon: 'membership', q: 'How can I become part of BECCI?', a: 'Join as a member if your community is on the Central OBC list for your State or a State BC/OBC list, or partner with BECCI as an institution.', status: 'Apply online', href: 'https://member.becci.in/register/details', link: 'Join as a Member' },
 ];
 const pillarArt: Record<string, { tone: string; illo?: 'finder' | 'chamber' | 'members' }> = {
   Discover: { tone: 'ice', illo: 'finder' }, Develop: { tone: 'midnight' }, Connect: { tone: 'royal', illo: 'chamber' }, Grow: { tone: 'sky', illo: 'members' },
@@ -83,20 +83,9 @@ const more = [
         <p class="h-hero__lede h-in" style="--i:4">{site.supporting}</p>
         <div class="h-hero__actions h-in" style="--i:5">
           <a class="btn btn--light btn--lg" href="/opportunities">Explore Opportunities <Icon name="arrow" size={18} /></a>
-          <a class="btn btn--ghost btn--lg" href="/membership#join">Join as a Member</a>
+          <a class="btn btn--ghost btn--lg" href="https://member.becci.in/register/details">Join as a Member</a>
         </div>
         <p class="h-hero__id h-in" style="--i:6">BECCI is the <strong>Bahujan Entrepreneurs Chamber for Commerce &amp; Industry</strong>, an OBC-exclusive national Chamber of Commerce.</p>
-        <form class="h-search h-in" style="--i:7" action="/opportunities" method="get" role="search">
-          <label for="hero-q" class="visually-hidden">Find schemes, scholarships, loans, tenders and jobs</label>
-          <div class="h-search__row">
-            <Icon name="search" size={18} class="h-search__icon" />
-            <input id="hero-q" name="q" type="search" class="input" placeholder="Search loans, scholarships, tenders…" />
-            <button class="btn" type="submit">Search</button>
-          </div>
-        </form>
-        <ul class="h-cats h-in" style="--i:8" aria-label="Browse by category">
-          {CATEGORY_ORDER.map((c) => <li><a href={CATEGORY_META[c].path}>{CATEGORY_META[c].label}</a></li>)}
-        </ul>
       </div>
     </div>
     <div class="h-sources" aria-label="Official sources BECCI checks">
@@ -419,16 +408,6 @@ const more = [
   @keyframes rise { to { transform: none; } }
   @keyframes fadeUp { to { opacity: 1; transform: none; } }
 
-  .h-search { width: min(100%, 520px); margin-bottom: var(--s-3); }
-  .h-search__row { position: relative; display: flex; align-items: center; gap: var(--s-2); padding: 6px; background: #fff; border-radius: 999px; border: 1px solid var(--midnight); box-shadow: none; }
-  :global(.h-search__icon) { position: absolute; left: 20px; color: var(--slate); pointer-events: none; }
-  .h-search .input { flex: 1; min-width: 0; border: 0; background: transparent; min-height: 44px; padding-left: 46px; font-size: var(--fs-base); box-shadow: none; }
-  .h-search .input:focus-visible { outline: 2px solid var(--royal); outline-offset: 2px; border-radius: 999px; }
-  .h-search__row:focus-within { box-shadow: 0 0 0 4px var(--cyan); }
-  .h-search .btn { min-height: 44px; padding: 0 var(--s-5); border-radius: 999px; --bg: var(--midnight); --bd: var(--midnight); }
-  .h-cats { display: flex; flex-wrap: wrap; gap: var(--s-2); list-style: none; padding: 0; margin: 0 0 var(--s-5); }
-  .h-cats a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s-3); border-radius: 999px; border: 1px solid rgb(255 255 255 / 30%); background: rgb(255 255 255 / 8%); color: #fff; font-size: var(--fs-sm); font-weight: 500; text-decoration: none; transition: background var(--dur), border-color var(--dur), color var(--dur); }
-  .h-cats a:hover { color: var(--midnight); background: #fff; border-color: #fff; }
   .h-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); }
   .h-hero__actions .btn { border-radius: 999px; min-height: 56px; padding: 0 var(--s-6); font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.005em; }
   .h-hero__actions .btn--light { box-shadow: 4px 4px 0 var(--midnight); }
@@ -466,10 +445,6 @@ const more = [
     .kinetic__line { white-space: normal; }
     .h-hero__actions .btn { flex: 1 1 100%; }
     .h-hero__lede { margin-bottom: var(--s-5); }
-    .h-search__row { flex-wrap: wrap; border-radius: 20px; }
-    .h-search .btn { width: 100%; border-radius: 14px; }
-    :global(.h-search__icon) { top: 20px; }
-    .h-cats a { padding: 0 var(--s-3); }
     .h-film { margin: calc(-1 * var(--s-5)) calc(-1 * var(--gutter)) calc(-1 * var(--s-4)); }
   }
 
@@ -538,6 +513,8 @@ const more = [
     :global(.js) .h-bc[data-in] .h-bc__item { opacity: 1; transform: none; }
   }
   @media (max-width: 1100px) { .h-bc { grid-template-columns: repeat(2, minmax(0, 1fr)); } .h-motto__jali { width: 100%; } }
+  /* Phones: one card per row at the photographs' own 4:5 shape, so the whole picture shows and the text sits below the face. */
+  @media (max-width: 640px) { .h-bc { grid-template-columns: minmax(0, 1fr); gap: 16px; } .h-bc__card { aspect-ratio: 4 / 5; } .h-bc__card > img { object-position: 50% 0 !important; } }
   .h-hero { border-radius: 0 0 40px 40px; }
 
   /* Curtain */

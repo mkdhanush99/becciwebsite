@@ -1,21 +1,11 @@
 "use client"
 import * as React from "react"
 import { AnimatePresence, motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion"
-import { ArrowDown, ArrowUp, BookOpen, Briefcase, Building2, CalendarDays, Command, CornerDownLeft, FileText, GraduationCap, Handshake, Home, Info, Landmark, Mail, Search, Store, UserPlus, Users, Wallet } from "lucide-react"
+import { ArrowDown, ArrowUp, Command, CornerDownLeft, Search } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { opportunities, CATEGORY_META } from "@/data/opportunities"
+import { BECCI_ITEMS, fuzzy, type CommandItem } from "./command-items"
+export { BECCI_ITEMS, fuzzy, type CommandItem }
 
-export interface CommandItem {
-  id: string
-  group: string
-  title: string
-  subtitle?: string
-  icon?: React.ReactNode
-  keywords?: string
-  shortcut?: string
-  preview?: { description: string; details?: [string, string][] }
-  onSelect?: () => void
-}
 
 export interface CommandPaletteProps {
   items: CommandItem[]
@@ -34,18 +24,6 @@ export interface CommandPaletteProps {
 const LIGHT = "#c8d2e4"
 const GRADIENT = "linear-gradient(120deg,#061638,#0A2352 45%,#16336b)"
 
-/** Subsequence match. Returns the matched indexes and a score (lower is better), or null. */
-export function fuzzy(text: string, q: string): { idx: number[]; score: number } | null {
-  if (!q) return { idx: [], score: 0 }
-  const t = text.toLowerCase(), s = q.toLowerCase()
-  const at = t.indexOf(s)
-  if (at >= 0) return { idx: Array.from({ length: s.length }, (_, i) => at + i), score: at * 0.5 }
-  const idx: number[] = []
-  let j = 0
-  for (let i = 0; i < t.length && j < s.length; i++) if (t[i] === s[j]) { idx.push(i); j++ }
-  if (j < s.length) return null
-  return { idx, score: 20 + idx[idx.length - 1] - idx[0] }
-}
 function Lit({ text, idx }: { text: string; idx: number[] }) {
   if (!idx.length) return <>{text}</>
   const set = new Set(idx)
@@ -223,38 +201,7 @@ export function CommandPalette({ items, placeholder = "Type a command or search"
 }
 
 // BECCI items: only pages that exist on the site, and schemes from the site's own verified data.
-const I = "size-4"
-const go = (path: string) => () => { window.location.href = path }
 
-const PAGES: CommandItem[] = [
-  { id: "home", group: "Go to", title: "Home", subtitle: "Where Community Meets Commerce", icon: <Home className={I} />, onSelect: go("/"), preview: { description: "The BECCI homepage: opportunities, membership and the chamber's work." } },
-  { id: "about", group: "Go to", title: "About BECCI", subtitle: "Purpose, vision and governance", icon: <Info className={I} />, keywords: "vision mission governance", onSelect: go("/about"), preview: { description: "Who BECCI is, why it exists and how it is run." } },
-  { id: "schemes", group: "Go to", title: "Government schemes", subtitle: "Central and State schemes", icon: <Landmark className={I} />, keywords: "yojana subsidy", onSelect: go("/schemes"), preview: { description: CATEGORY_META.schemes.blurb } },
-  { id: "membership", group: "Go to", title: "Membership", subtitle: "Join the chamber", icon: <UserPlus className={I} />, keywords: "join member login", onSelect: go("/membership"), preview: { description: "How to become a BECCI member and what membership includes." } },
-  { id: "events", group: "Go to", title: "Events", subtitle: "Chamber events", icon: <CalendarDays className={I} />, keywords: "meetings programmes", onSelect: go("/events") },
-  { id: "biz-connect", group: "Go to", title: "Biz Connect", subtitle: "Business networking", icon: <Handshake className={I} />, keywords: "network b2b", onSelect: go("/biz-connect") },
-  { id: "marketplace", group: "Go to", title: "Marketplace", subtitle: "Member businesses", icon: <Store className={I} />, keywords: "shop buy sell", onSelect: go("/marketplace") },
-  { id: "wings", group: "Go to", title: "Women and Youth wings", subtitle: "BECCI wings", icon: <Users className={I} />, keywords: "women youth", onSelect: go("/wings") },
-  { id: "knowledge", group: "Go to", title: "Knowledge", subtitle: "Guides and resources", icon: <BookOpen className={I} />, keywords: "learn guides", onSelect: go("/knowledge") },
-  { id: "contact", group: "Go to", title: "Contact", subtitle: "Reach the BECCI team", icon: <Mail className={I} />, keywords: "email help", onSelect: go("/contact") },
-  { id: "tenders", group: "Opportunities", title: CATEGORY_META.tenders.label, icon: <Building2 className={I} />, keywords: "bids procurement gem", onSelect: go(CATEGORY_META.tenders.path), preview: { description: CATEGORY_META.tenders.blurb } },
-  { id: "jobs", group: "Opportunities", title: CATEGORY_META.jobs.label, icon: <Briefcase className={I} />, keywords: "internship apprenticeship careers", onSelect: go(CATEGORY_META.jobs.path), preview: { description: CATEGORY_META.jobs.blurb } },
-  { id: "scholarships", group: "Opportunities", title: CATEGORY_META.scholarships.label, icon: <GraduationCap className={I} />, keywords: "students education", onSelect: go(CATEGORY_META.scholarships.path), preview: { description: CATEGORY_META.scholarships.blurb } },
-  { id: "finance", group: "Opportunities", title: CATEGORY_META.finance.label, icon: <Wallet className={I} />, keywords: "loan credit grant subsidy", onSelect: go(CATEGORY_META.finance.path), preview: { description: CATEGORY_META.finance.blurb } },
-]
-
-const SCHEMES: CommandItem[] = opportunities.map((o) => ({
-  id: `o-${o.slug}`,
-  group: o.categories.includes("schemes") ? "Schemes" : "Listings",
-  title: o.title,
-  subtitle: o.authority,
-  icon: o.categories.includes("scholarships") ? <GraduationCap className={I} /> : o.categories.includes("finance") ? <Wallet className={I} /> : <FileText className={I} />,
-  keywords: `${o.slug} ${o.categories.join(" ")}`,
-  onSelect: go(o.scheme ? `/schemes/${o.slug}` : `/opportunities/${o.slug}`),
-  preview: { description: o.summary, details: [["Level", o.level], ["Where", o.geography.join(", ")], ["Last verified", o.lastVerified]] },
-}))
-
-export const BECCI_ITEMS: CommandItem[] = [...PAGES, ...SCHEMES]
 
 export default function Demo() {
   return (

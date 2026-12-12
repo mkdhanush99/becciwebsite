@@ -1,14 +1,7 @@
 /* BECCI design system — see DESIGN.md */
-/* Client typeface: New Black (supplied by BECCI), all seven weights, self-hosted in /public/fonts. */
+/* Typeface: Onest (SIL OFL), self-hosted in /public/fonts. The client's New Black files are kept in brand-assets/fonts. */
 @font-face { font-family: 'Onest'; src: url('/fonts/onest-latin-ext-wght-normal.woff2') format('woff2-variations'), url('/fonts/onest-latin-ext-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
 @font-face { font-family: 'Onest'; src: url('/fonts/onest-latin-wght-normal.woff2') format('woff2-variations'), url('/fonts/onest-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
-@font-face { font-family: 'New Black'; src: url('/fonts/NewBlackTypeface-UltraLight.woff2') format('woff2'), url('/fonts/NewBlackTypeface-UltraLight.woff') format('woff'); font-weight: 200; font-style: normal; font-display: swap; }
-@font-face { font-family: 'New Black'; src: url('/fonts/NewBlackTypeface-Light.woff2') format('woff2'), url('/fonts/NewBlackTypeface-Light.woff') format('woff'); font-weight: 300; font-style: normal; font-display: swap; }
-@font-face { font-family: 'New Black'; src: url('/fonts/NewBlackTypeface-Regular.woff2') format('woff2'), url('/fonts/NewBlackTypeface-Regular.woff') format('woff'); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: 'New Black'; src: url('/fonts/NewBlackTypeface-Medium.woff2') format('woff2'), url('/fonts/NewBlackTypeface-Medium.woff') format('woff'); font-weight: 500; font-style: normal; font-display: swap; }
-@font-face { font-family: 'New Black'; src: url('/fonts/NewBlackTypeface-SemiBold.woff2') format('woff2'), url('/fonts/NewBlackTypeface-SemiBold.woff') format('woff'); font-weight: 600; font-style: normal; font-display: swap; }
-@font-face { font-family: 'New Black'; src: url('/fonts/NewBlackTypeface-Bold.woff2') format('woff2'), url('/fonts/NewBlackTypeface-Bold.woff') format('woff'); font-weight: 700; font-style: normal; font-display: swap; }
-@font-face { font-family: 'New Black'; src: url('/fonts/NewBlackTypeface-ExtraBold.woff2') format('woff2'), url('/fonts/NewBlackTypeface-ExtraBold.woff') format('woff'); font-weight: 800; font-style: normal; font-display: swap; }
 
 /* ───────────── Tokens ───────────── */
 :root {
@@ -62,7 +55,7 @@
   --amend: #0A2352; --amend-bg: #e9edf4;
   --closed: #5b5f68; --closed-bg: #ebebeb;
 
-  /* Type — one family (New Black), 1.25 scale: 13 · 14 · 16 · 18 · 22 · 28 · 40 · 56 · 72 */
+  /* Type — one family (Onest): 10 · 11 · 13 · 16 · 18 · 20 · 32 · 42 */
   --font-display: 'Onest', 'Inter', 'Times', serif;
   --font-body: var(--font-display);
   --fs-label: 10px;
@@ -720,7 +713,7 @@ ul.w-list li::before { content: ''; position: absolute; left: 14px; top: 13px; w
    glass gives way to solid surfaces when people ask for less transparency or more contrast. */
 .btn { transition-property: background, border-color, color, transform, box-shadow; }
 .btn:active { transform: scale(0.97); transition-duration: 90ms; transition-timing-function: ease-out; }
-.tab:active, .hdr-login:active, .h-cats a:active, .sbx__chips button:active, .h-more a:active { transform: scale(0.97); transition: transform 90ms ease-out; }
+.tab:active, .hdr-login:active, .sbx__chips button:active, .h-more a:active { transform: scale(0.97); transition: transform 90ms ease-out; }
 .h-paths__list a:active, .h-bc__card:active, .mm__links a:active, .mm__feature:active, .sbx__list a:active, .h-open__list a:active { transform: scale(0.985); transition: transform 90ms ease-out; }
 .mm__card, .mm__back { transform-origin: var(--ox, 50%) 0; }
 @media (prefers-reduced-motion: no-preference) {
@@ -732,11 +725,11 @@ ul.w-list li::before { content: ''; position: absolute; left: 14px; top: 13px; w
 @keyframes mm-feat-out { to { opacity: 0; transform: translate(16px, 8px); } }
 @media (prefers-reduced-transparency: reduce) {
   .site-header .sbx__input { background: #0e2440; }
-  .bai__fab { background: #0A2352 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .bai__fab { background: #C6A15B !important; }
   .bai__fab::before, .bai__fab::after { display: none; }
 }
 @media (prefers-contrast: more) {
   .site-header .sbx__input { background: #000; border-color: #fff; }
   .site-header .tab { color: #fff; }
-  .bai__fab { background: #061638 !important; border-color: #C6A15B; }
+  .bai__fab { background: #C6A15B !important; border-color: #061638; }
 }

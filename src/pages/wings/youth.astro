@@ -10,7 +10,7 @@ const wc = wingContent.youth;
 ---
 <Base title="Youth Wing" description="The Youth Wing of BECCI: who it is for, what it offers students and young founders today, and how to take part.">
   <PageHero tone="midnight" icon="youth" variant="feature" title="Youth Wing" lede="The Youth Wing is for students, graduates, young professionals and first-time founders: the people at the very beginning of the BECCI story." crumbs={[{ label: 'Wings', href: '/wings' }, { label: "Youth Wing" }]}>
-    <div style="display:flex;gap:var(--s-3);flex-wrap:wrap;margin-top:var(--s-5)"><a class="btn btn--accent" href="/membership#join">Join the Youth Wing</a><a class="btn btn--ghost" href="#invite">Invite someone</a></div>
+    <div style="display:flex;gap:var(--s-3);flex-wrap:wrap;margin-top:var(--s-5)"><a class="btn btn--accent" href="https://member.becci.in/register/details">Join the Youth Wing</a><a class="btn btn--ghost" href="#invite">Invite someone</a></div>
   </PageHero>
   <section class="section"><div class="wrap w-grid">
     <div class="w-main">
@@ -37,15 +37,15 @@ const wc = wingContent.youth;
         {wc.bearers.length || wc.programmes.length ? (<>
           {wc.programmes.length > 0 && <ul class="wp-list">{wc.programmes.map((g) => <li><strong>{g.title} {g.sample && <SampleBadge />}</strong><span>{g.text}</span></li>)}</ul>}
           {wc.bearers.length > 0 && <ul class="wb-list">{wc.bearers.map((p) => <li>{p.photo && <img src={p.photo} alt={p.sample ? 'Sample portrait (illustrative AI image)' : `Photograph of ${p.name}`} width="400" height="400" loading="lazy" decoding="async" />}<strong>{p.name} {p.sample && <SampleBadge />}</strong><span>{p.role}</span></li>)}</ul>}
-        </>) : <Pending label="Awaiting approved content" icon="events" action={{ label: "Request a call from the team", href: "/membership#join" }}>The wing’s approved objectives, its office bearers and its first programmes will be published here. Personal phone numbers are never published.</Pending>}
+        </>) : <Pending label="Awaiting approved content" icon="events" action={{ label: "Join as a Member", href: "https://member.becci.in/register/details" }}>The wing’s approved objectives, its office bearers and its first programmes will be published here. Personal phone numbers are never published.</Pending>}
       </section>
       <section class="w-block"><h2>Events and initiatives</h2><p class="muted">No Youth Wing events have been announced yet. When they are, they will appear here and on the <a href="/events">event calendar</a>.</p></section>
     </div>
     <aside class="w-side">
       <div class="panel w-panel">
         <h2>Taking part</h2>
-        <p>Become a BECCI member and tell the membership team you would like to join the Youth Wing. Online applications are not open yet, so start with a call.</p>
-        <a class="btn btn--accent" href="/membership#join">Join the Youth Wing</a>
+        <p>Become a BECCI member on the member portal and tell the membership team you would like to join the Youth Wing.</p>
+        <a class="btn btn--accent" href="https://member.becci.in/register/details">Join the Youth Wing</a>
       </div>
       <div class="panel w-panel" id="invite">
         <h2>Invite someone</h2>
@@ -55,7 +55,7 @@ const wc = wingContent.youth;
       </div>
     </aside>
   </div></section>
-  <MobileCTA href="/membership#join" target=".page-hero" label="Join the Youth Wing" note="Start with a call from the membership team." />
+  <MobileCTA href="https://member.becci.in/register/details" target=".page-hero" label="Join the Youth Wing" note="Apply online on the BECCI member portal." />
 </Base>
 <script>
   const b = document.querySelector('[data-share]'); const s = document.querySelector('[data-share-status]');

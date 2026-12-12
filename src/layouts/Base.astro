@@ -7,6 +7,11 @@ const { title, description = 'BECCI — Bahujan Entrepreneurs Chamber for Commer
 const fullTitle = title === 'Home' ? 'BECCI — Where Community Meets Commerce' : `${title} · BECCI`;
 import Motion from '../components/Motion.astro';
 import BecciAI from '../components/BecciAI.astro';
+// Every shared link carries the chamber's name and line, and the share card with both in rounded pills.
+const SHARE_LINE = 'Bahujan Entrepreneurs Chamber for Commerce & Industry · Building Businesses · Building Bharat';
+const site = Astro.site ?? new URL('https://becci.in');
+const pageUrl = new URL(Astro.url.pathname, site).href;
+const shareImage = new URL('/og-image.jpg', site).href;
 ---
 <!doctype html>
 <html lang="en">
@@ -22,11 +27,23 @@ import BecciAI from '../components/BecciAI.astro';
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    <link rel="canonical" href={pageUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SHARE_LINE} />
+    <meta property="og:url" content={pageUrl} />
     <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:description" content={SHARE_LINE} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:secure_url" content={shareImage} />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={SHARE_LINE} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={SHARE_LINE} />
+    <meta name="twitter:image" content={shareImage} />
+    <meta name="twitter:image:alt" content={SHARE_LINE} />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

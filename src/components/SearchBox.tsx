@@ -1,5 +1,5 @@
 import * as React from "react"
-import { BECCI_ITEMS, fuzzy, type CommandItem } from "@/components/ui/command-palette"
+import { BECCI_ITEMS, fuzzy, type CommandItem } from "@/components/ui/command-items"
 
 /**
  * Header search, Google style: a search field in the top bar. On focus it shows recommended searches and

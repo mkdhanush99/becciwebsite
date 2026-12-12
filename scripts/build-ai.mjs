@@ -7,7 +7,7 @@ import { join, relative, sep } from 'node:path';
 
 const DIST = 'dist';
 const OUT = join(DIST, 'api');
-const SKIP = [/^demo\//, /^404\.html$/, /^api\//];
+const SKIP = [/^404\.html$/, /^api\//];
 
 const walk = (d) => readdirSync(d).flatMap((f) => {
   const p = join(d, f);
@@ -74,7 +74,10 @@ writeFileSync(join(OUT, 'kb.json'), JSON.stringify({ built: new Date().toISOStri
 
 const SERVER = 'server/becci-ai';
 for (const f of ['chat.php', '.htaccess']) cpSync(join(SERVER, f), join(OUT, f));
-if (existsSync(join(SERVER, 'vendor'))) cpSync(join(SERVER, 'vendor'), join(OUT, 'vendor'), { recursive: true });
+// Only the runtime code: no git history, tests, docs or examples from the packages.
+const NOT_SHIPPED = new Set(['.git', '.github', 'tests', 'test', 'docs', 'examples', 'fixtures', 'scripts']);
+const keep = (src) => !src.split(/[\\/]/).some((part) => NOT_SHIPPED.has(part));
+if (existsSync(join(SERVER, 'vendor'))) cpSync(join(SERVER, 'vendor'), join(OUT, 'vendor'), { recursive: true, filter: (src) => keep(src.slice(join(SERVER, 'vendor').length)) });
 else console.warn('[becci-ai] server/becci-ai/vendor is missing: run `composer install --no-dev -o` in server/becci-ai');
 
 console.log(`[becci-ai] ${pages.length} pages, ${chunks.length} sections -> dist/api/kb.json`);

@@ -3,12 +3,11 @@ import MobileCTA from '../components/MobileCTA.astro';
 import Icon from '../components/Icon.astro';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import EnquiryForm from '../components/EnquiryForm.astro';
 import { destinations } from '../data/site';
 ---
 <Base title="Membership" description="Why join BECCI, who can join, what is available today and how joining works.">
   <PageHero tone="midnight" illo="members" variant="feature" title="Join a chamber built for you" lede="Membership makes you part of a national chamber of OBC entrepreneurs, business owners, professionals and students: people who share your starting point and want to build businesses together. Here is who can join, what membership offers, and where things stand today." crumbs={[{ label: 'Membership' }]}>
-    <div style="display:flex;gap:var(--s-3);flex-wrap:wrap;margin-top:var(--s-5)"><a class="btn btn--accent" href="#join">Join Now</a><a class="btn btn--ghost" href="#upgrade">Upgrade Membership</a><a class="btn btn--ghost" href="#member-login">Member Login</a></div>
+    <div style="display:flex;gap:var(--s-3);flex-wrap:wrap;margin-top:var(--s-5)"><a class="btn btn--accent" href="#join">Join Now</a><a class="btn btn--ghost" href="#upgrade">Upgrade Membership</a><a class="btn btn--ghost" href="https://member.becci.in/sign-in">Member Login</a></div>
   </PageHero>
 
   <nav class="m-index wrap" aria-label="Membership sections">
@@ -17,7 +16,7 @@ import { destinations } from '../data/site';
       <li><a href="#directory">Membership Directory</a></li>
       <li><a href="#join">Join Now</a></li>
       <li><a href="#upgrade">Upgrade Membership</a></li>
-      <li><a href="#member-login">Member Login</a></li>
+      <li><a href="https://member.becci.in/sign-in">Member Login</a></li>
       <li><a href="#referral">Membership Referral Programme</a></li>
     </ul>
   </nav>
@@ -28,14 +27,10 @@ import { destinations } from '../data/site';
         <p class="m-join__elig">You can join if your community is in the Central OBC list for your State or in your State's BC/OBC list. Individuals and businesses are both welcome. <a href="#eligibility">Full eligibility</a></p>
       </div>
       <div class="m-join__status">
-        {destinations.joinApplication ? <a class="btn btn--accent" href={destinations.joinApplication}>Start your application</a> : (
-          <>
-            <p><strong>Online applications are not open yet.</strong> When they open, the application link will appear here. Nothing on this website collects an application today.</p>
-            <a class="btn btn--accent" href="#request-call">Ask the membership team to call you</a>
-          </>
-        )}
+        <p><strong>Online applications are open.</strong> Register on the BECCI member portal to start your application.</p>
+        <a class="btn btn--accent" href={destinations.joinApplication}>Start your application</a>
         <p class="m-join__login" id="member-login">
-          <strong>Member Login:</strong> {destinations.memberLogin ? <a href={destinations.memberLogin}>Go to Member Login</a> : 'the member portal, including the directory and referral programme, is not available yet.'}
+          <strong>Already a member?</strong> <a href={destinations.memberLogin}>Sign in to the member portal</a>
         </p>
       </div>
     </div>
@@ -73,14 +68,13 @@ import { destinations } from '../data/site';
         <h3><span class="m-dot m-dot--on" aria-hidden="true"></span>Available now, for everyone</h3>
         <ul>
           <li><a href="/opportunities">Opportunity finder</a>: schemes, scholarships, loans, tenders and jobs, with official links. No membership needed.</li>
-          <li><a href="/membership#request-call">A call from the membership team</a> to explain membership and how to join.</li>
+          <li><a href="https://member.becci.in/register/details">Online application</a> and <a href="https://member.becci.in/sign-in">Member Login</a> on the BECCI member portal.</li>
           <li><a href="/events">Event calendar</a>, <a href="/news">News Desk</a> and <a href="/knowledge">Knowledge Centre</a>, as BECCI publishes to them.</li>
         </ul>
       </div>
       <div class="m-now__col">
         <h3><span class="m-dot" aria-hidden="true"></span>Planned for members</h3>
         <ul>
-          <li>Online application and Member Login.</li>
           <li>Members directory and member profiles.</li>
           <li>Scheme suggestions, opportunity notifications and Scheme Suggestion Reports.</li>
           <li>Personal invitation links and the membership referral programme.</li>
@@ -99,7 +93,7 @@ import { destinations } from '../data/site';
 
 
   <section class="section" aria-labelledby="how-title"><div class="wrap two-col">
-    <div><h2 id="how-title">How joining will work</h2><p class="muted">This is the process BECCI has planned for when online applications open. Until then, start with a call.</p></div>
+    <div><h2 id="how-title">How joining works</h2><p class="muted">Apply online on the <a href="https://member.becci.in/register/details">BECCI member portal</a>. These are the steps.</p></div>
     <ol class="m-steps">
       <li><strong>Apply</strong> <span>Fill in one common application, as an individual or a business, and verify your mobile number.</span></li>
       <li><strong>Verification</strong> <span>BECCI’s team checks your caste or community certificate and may ask for further documents.</span></li>
@@ -109,24 +103,13 @@ import { destinations } from '../data/site';
     </ol>
   </div></section>
 
-  <section class="section section--white" id="request-call"><div class="wrap two-col">
-    <div><h2>Request a call</h2><p class="muted">BECCI’s membership team explains membership, eligibility and arrangements personally. Tell us how to reach you and what you are interested in.</p></div>
-    <EnquiryForm id="call" purpose="membership-call" submitLabel="Request a call" assurance="The membership team will call you to explain categories. We use your number only for this call." fields={[
-      { name: 'name', label: 'Your name', required: true, autocomplete: 'name' },
-      { name: 'phone', label: 'Mobile number', type: 'tel', required: true, autocomplete: 'tel', hint: '10 digits, for example 98765 43210' },
-      { name: 'email', label: 'Email', type: 'email', autocomplete: 'email' },
-      { name: 'state', label: 'State or Union Territory', type: 'select', required: true, options: ['Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Goa','Gujarat','Haryana','Himachal Pradesh','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal','Andaman and Nicobar Islands','Chandigarh','Dadra and Nagar Haveli and Daman and Diu','Delhi','Jammu and Kashmir','Ladakh','Lakshadweep','Puducherry'] },
-      { name: 'type', label: 'I am interested as', type: 'select', required: true, options: ['An individual', 'A business', 'A student', 'Not sure yet'] },
-      { name: 'message', label: 'Anything you would like us to know', type: 'textarea' },
-    ]} />
-  </div></section>
-  <MobileCTA href="#request-call" target="#request-call" label="Request a call" note="Online applications are not open yet. The team can explain membership on a call." />
+  <MobileCTA href="https://member.becci.in/register/details" target="#join" label="Join as a Member" note="Apply online on the BECCI member portal." />
   <section class="section section--white" aria-labelledby="planned-title">
     <div class="wrap m-planned">
       <h2 id="planned-title" class="visually-hidden">Member services being set up</h2>
-      <div id="directory"><h3>Membership Directory</h3><p>A searchable directory of members and their businesses, so members can find and trade with one another. It opens with the member portal; until then, <a href="#request-call">ask the membership team</a>.</p></div>
-      <div id="upgrade"><h3>Upgrade Membership</h3><p>Members will be able to move from Free to Affiliate or Associate membership from their account. Until online accounts open, the membership team arranges upgrades on a call. <a href="#request-call">Request a call</a>.</p></div>
-      <div id="referral"><h3>Membership Referral Programme</h3><p>Every member will get a personal invitation link with their referral ID. New members who join through it are credited to the member who invited them, and BECCI will recognise the members who bring in the most new members. It opens with the member portal.</p></div>
+      <div id="directory"><h3>Membership Directory</h3><p>A searchable directory of members and their businesses, so members can find and trade with one another. It will be added to the <a href="https://member.becci.in/sign-in">member portal</a>.</p></div>
+      <div id="upgrade"><h3>Upgrade Membership</h3><p>Members will be able to move from Free to Affiliate or Associate membership from their account. <a href="https://member.becci.in/sign-in">Sign in to the member portal</a> to see your membership.</p></div>
+      <div id="referral"><h3>Membership Referral Programme</h3><p>Every member will get a personal invitation link with their referral ID. New members who join through it are credited to the member who invited them, and BECCI will recognise the members who bring in the most new members. It will be added to the <a href="https://member.becci.in/sign-in">member portal</a>.</p></div>
     </div>
   </section>
 </Base>

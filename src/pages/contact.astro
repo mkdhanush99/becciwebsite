@@ -12,7 +12,7 @@ const has = destinations.email || destinations.phone || destinations.address;
   <section class="section"><div class="wrap">
     <h2>Who to contact for what</h2>
     <ul class="c-routes bento">
-      <li><a href="/membership#request-call" class="tile"><span class="ibadge"><Icon name="membership" /></span><strong>Joining BECCI</strong><span>Ask the membership team to call you.</span></a></li>
+      <li><a href="https://member.becci.in/register/details" class="tile"><span class="ibadge"><Icon name="membership" /></span><strong>Joining BECCI</strong><span>Apply online on the member portal.</span></a></li>
       <li><a href="/partnerships#proposal" class="tile"><span class="ibadge"><Icon name="partnership" /></span><strong>Institutional partnership</strong><span>Send a partnership proposal.</span></a></li>
       <li><a href="/services" class="tile"><span class="ibadge"><Icon name="services" /></span><strong>Business services</strong><span>Tell us what help you need.</span></a></li>
       <li><a href="/opportunities" class="tile"><span class="ibadge"><Icon name="schemes" /></span><strong>A scheme, tender or job</strong><span>Contact the issuing authority named on the listing. BECCI cannot decide eligibility.</span></a></li>
@@ -22,7 +22,7 @@ const has = destinations.email || destinations.phone || destinations.address;
     <div>
       <h2>Official contact details</h2>
       {has ? (
-        <dl>{destinations.email && <><dt>Email</dt><dd><a href={`mailto:${destinations.email}`}>{destinations.email}</a></dd></>}{destinations.phone && <><dt>Phone</dt><dd>{destinations.phone}</dd></>}{destinations.address && <><dt>Office</dt><dd>{destinations.address}</dd></>}</dl>
+        <dl class="c-det">{destinations.email && <><dt>Email</dt><dd><a href={`mailto:${destinations.email}`}>{destinations.email}</a></dd></>}{destinations.phone && <><dt>Phone</dt><dd>{destinations.phone}</dd></>}{destinations.address && <><dt>Office</dt><dd>{destinations.address}</dd></>}</dl>
       ) : <Pending label="Contact details" icon="support">BECCI's official email, office phone and address will be published here once confirmed.</Pending>}
       <p style="margin-top:var(--s-4)">Complaints about membership, payments or website information: see <a href="/grievance">Grievance Redressal</a>.</p>
       <p class="small muted" style="margin-top:var(--s-4)">BECCI never publishes the personal phone numbers of its leadership. Please use these official routes.</p>
@@ -40,6 +40,10 @@ const has = destinations.email || destinations.phone || destinations.address;
 </Base>
 
 <style>
+  .c-det { display: grid; grid-template-columns: max-content 1fr; gap: var(--s-3) var(--s-5); margin: var(--s-4) 0 0; }
+  .c-det dt { font-weight: 600; color: var(--slate); }
+  .c-det dd { margin: 0; color: var(--midnight); }
+  @media (max-width: 480px) { .c-det { grid-template-columns: 1fr; gap: 2px; } .c-det dd { margin-bottom: var(--s-3); } }
   .c-routes { list-style: none; padding: 0; margin: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .c-routes li { display: flex; }
   .c-routes .tile { width: 100%; }

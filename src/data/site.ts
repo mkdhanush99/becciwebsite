@@ -18,8 +18,8 @@ export const site = {
 
 // Approved external destinations. null = not yet supplied by BECCI.
 export const destinations = {
-  joinApplication: null as string | null, // online membership application
-  memberLogin: null as string | null, // member portal login
+  joinApplication: 'https://member.becci.in/register/details' as string | null, // online membership application
+  memberLogin: 'https://member.becci.in/sign-in' as string | null, // member portal login
   formEndpoint: (import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined) || null,
   email: 'grievance@becci.in' as string | null,
   phone: null as string | null,
@@ -77,12 +77,12 @@ export const navTabs: NavTab[] = [
     links: [
       { label: 'Benefits', href: '/membership#benefits', icon: 'entrepreneur', desc: 'What membership gives you' },
       { label: 'Who can join', href: '/membership#eligibility', icon: 'membership', desc: 'Central OBC or State BC/OBC list' },
-      { label: 'Join Now', href: '/membership#join', icon: 'arrow', desc: 'Start your application' },
-      { label: 'Member Login', href: '/membership#member-login', icon: 'community', desc: 'For existing members' },
+      { label: 'Join Now', href: 'https://member.becci.in/register/details', icon: 'arrow', desc: 'Apply on the member portal' },
+      { label: 'Member Login', href: 'https://member.becci.in/sign-in', icon: 'community', desc: 'For existing members' },
       { label: 'Membership Fees', href: '/membership-fees', icon: 'funding', desc: 'How fees are confirmed' },
       { label: 'Membership Terms', href: '/membership-terms', icon: 'schemes', desc: 'Conditions of membership' },
     ],
-    feature: { eyebrow: 'Join BECCI', title: 'Start with a call', text: 'Request a call and the membership team will explain how to join.', cta: 'Join as a Member', href: '/membership#join', illo: 'members' } },
+    feature: { eyebrow: 'Join BECCI', title: 'Apply online', text: 'Register on the BECCI member portal to start your membership application.', cta: 'Join as a Member', href: 'https://member.becci.in/register/details', illo: 'members' } },
   { label: 'Wings', href: '/wings', desc: "Women's Wing, Youth Wing", icon: 'women',
     links: [
       { label: "Women's Wing", href: '/wings/women', icon: 'women', desc: 'For women in business' },
