@@ -1,17 +1,15 @@
 ---
 // Header: logo, a Google-style search box with recommended searches, Member login and Join on top;
-// below, the twelve tabs of the client's blueprint (Knowledge and Events last). Each tab opens a hover card
-// with its description, links to the parts of that page, and a feature card.
-import { navTabs } from '../data/site';
+// below, the client's 13 primary headers (src/data/menu.ts). Hovering a header drops a full-width panel under the
+// header: groups on the left with a one-line description, their links in aligned rows on the right.
+import { menu } from '../data/menu';
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import Illo from './Illo.astro';
 import HeaderSearch from './HeaderSearch';
 import SearchBox from './SearchBox';
 import '../styles/tailwind.css';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isIn = (href: string) => path === href || path.startsWith(href + '/');
-const tone = { finder: 'royal', chamber: 'cyan', members: 'midnight', updates: 'sky' } as const;
 ---
 <header class="site-header" data-header>
   <div class="wrap site-header__bar">
@@ -20,7 +18,7 @@ const tone = { finder: 'royal', chamber: 'cyan', members: 'midnight', updates: '
       <div class="hdr-searchbox"><SearchBox client:idle /></div>
       <a class="hdr-search" href="/opportunities" aria-label="Search BECCI" data-search-open><Icon name="search" size={18} /></a>
       <a class="hdr-login login-link" href="https://member.becci.in/sign-in">Member login</a>
-      <a class="btn btn--accent btn--sm" href="https://member.becci.in/register/details">Join as a Member</a>
+      <a class="btn btn--accent btn--sm" href="https://member.becci.in/register/details">Join BECCI</a>
       <button class="menu-toggle" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="site-menu" data-menu-open>
         <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       </button>
@@ -28,31 +26,22 @@ const tone = { finder: 'royal', chamber: 'cyan', members: 'midnight', updates: '
   </div>
   <nav class="tabs-nav" aria-label="Main">
     <ul class="wrap tabs-nav__in">
-      {navTabs.map((t, i) => (
+      {menu.map((t, i) => (
         <li class="nav-item">
-          <a class="tab" href={t.href} aria-current={isIn(t.href) ? 'page' : undefined} aria-expanded="false" aria-controls={`tab-card-${i}`}>{t.label}</a>
-          <div class={`mm mm--${tone[t.feature.illo]}`} id={`tab-card-${i}`}>
-            <span class="mm__back" aria-hidden="true"></span>
-            <div class="mm__card">
-              <p class="mm__eyebrow">{t.label}</p>
-              <p class="mm__intro">{t.desc}</p>
-              <ul class="mm__links">
-                {t.links.map((c, j) => (
-                  <li style={`--j:${j}`}><a href={c.href}>
-                    <span class={`mm__ic mm__ic--${j % 4}`}><Icon name={c.icon as any} size={22} /></span>
-                    <span class="mm__l"><span class="mm__t">{c.label}</span><span class="mm__d">{c.desc}</span></span>
-                    <span class="mm__go" aria-hidden="true">→</span>
-                  </a></li>
+          <a class="tab" href={t.href} aria-current={isIn(t.href) ? 'page' : undefined} aria-expanded="false" aria-controls={`tab-card-${i}`}>{t.label}<svg class="tab__chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="mp" id={`tab-card-${i}`} style={`--cols:${Math.max(4, ...t.groups.map((g) => g.links.length))}`}>
+            <div class="wrap mp__in">
+              <ul class="mp__rows">
+                {t.groups.map((g, j) => (
+                  <li class="mp__row" style={`--j:${j}`}>
+                    <div class="mp__g"><p class="mp__gt">{g.title}</p>{g.desc && <p class="mp__gd">{g.desc}</p>}</div>
+                    <ul class="mp__links">
+                      {g.links.map((c) => <li><a href={c.href} aria-current={c.href === path ? 'page' : undefined}>{c.label}</a></li>)}
+                    </ul>
+                  </li>
                 ))}
               </ul>
             </div>
-            <a class="mm__feature" href={t.feature.href}>
-              <span class="mm__f-eyebrow">{t.feature.eyebrow}</span>
-              <span class="mm__f-title">{t.feature.title}</span>
-              <span class="mm__f-text">{t.feature.text}</span>
-              <span class="mm__f-art"><Illo name={t.feature.illo} /></span>
-              <span class="mm__f-cta">{t.feature.cta} →</span>
-            </a>
           </div>
         </li>
       ))}
@@ -68,15 +57,22 @@ const tone = { finder: 'royal', chamber: 'cyan', members: 'midnight', updates: '
       </div>
       <a class="m-search" href="/opportunities" data-search-open><Icon name="search" size={20} />Search pages and schemes</a>
       <nav class="m-tabs" aria-label="Main">
-        <ul>{navTabs.map((t, j) => (
-          <li><a href={t.href} aria-current={isIn(t.href) ? 'page' : undefined}>
-            <span class={`mm__ic mm__ic--${j % 4}`}><Icon name={t.icon as any} size={20} /></span>
-            <span class="m-l"><strong>{t.label}</strong><span>{t.desc}</span></span>
-          </a></li>
+        <ul>{menu.map((t, j) => (
+          <li><details class="m-sec">
+            <summary>
+              <span class={`mm__ic mm__ic--${j % 4}`}><Icon name={t.icon as any} size={20} /></span>
+              <span class="m-l"><strong>{t.title}</strong><span>{t.desc}</span></span>
+            </summary>
+            <div class="m-sec__body">
+              {t.groups.map((g) => (
+                <div class="m-sub"><p>{g.title}</p><ul>{g.links.map((c) => <li><a href={c.href}>{c.label}</a></li>)}</ul></div>
+              ))}
+            </div>
+          </details></li>
         ))}</ul>
       </nav>
       <div class="mobile-nav__cta">
-        <a class="btn btn--accent" href="https://member.becci.in/register/details">Join as a Member</a>
+        <a class="btn btn--accent" href="https://member.becci.in/register/details">Join BECCI</a>
         <a class="btn btn--ghost" href="https://member.becci.in/sign-in">Member login</a>
       </div>
     </div>
