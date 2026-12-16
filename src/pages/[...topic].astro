@@ -1,0 +1,119 @@
+---
+// Topic pages for menu items that had no page of their own (src/data/topics.ts), plus a section index for
+// sections whose landing page did not exist (Innovation, Tenders, Enterprise Opportunities, Media, Engagements).
+// Each page says plainly what exists today, shows any real data BECCI already holds (official portals), lays
+// out what the page will carry (the client's own section outline) and gives one next step.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Pending from '../components/Pending.astro';
+import Icon from '../components/Icon.astro';
+import { sections, topics, sectionOf, topicHref, type Section, type Topic } from '../data/topics';
+
+
+export function getStaticPaths() {
+  const INDEXED = ['innovation', 'tenders', 'enterprise-opportunities', 'media', 'engagements'];
+  return [
+    ...topics.map((tp) => ({ params: { topic: topicHref(tp).slice(1) }, props: { tp, sec: sectionOf(tp.section) } })),
+    ...sections.filter((s) => INDEXED.includes(s.key)).map((s) => ({ params: { topic: s.base.slice(1) }, props: { tp: null, sec: s } })),
+  ];
+}
+const { tp, sec } = Astro.props as { tp: Topic | null; sec: Section };
+const siblings = topics.filter((x) => x.section === sec.key);
+const others = tp ? siblings.filter((x) => x !== tp) : siblings;
+const isIndex = !tp;
+const title = tp ? tp.title : sec.name;
+const lede = tp ? tp.lede : sec.intro;
+const tone = sec.status === 'live' ? 'notice--info' : 'notice--warn';
+const lead = sec.status === 'live' ? 'What is here today.' : sec.status === 'planned' ? 'Not available yet.' : 'Nothing published yet.';
+const crumbs = isIndex ? [{ label: sec.name }] : [{ label: sec.name, href: sec.base }, { label: tp!.title }];
+const portals = tp?.portals ?? (isIndex ? [...new Map(siblings.flatMap((x) => x.portals ?? []).map((p) => [p.name, p])).values()] : []);
+---
+<Base title={title} description={`${lede} ${sec.status === 'live' ? '' : sec.note + '.'}`.trim()}>
+  <PageHero tone={sec.tone} icon={sec.icon} note={sec.note} title={title} lede={lede} crumbs={crumbs} />
+
+  <section class="section"><div class="wrap two-col">
+    <div class="tp-side">
+      <p class={`notice ${tone}`}><strong>{lead}</strong> {sec.statusText}</p>
+      <a class="btn btn--accent tp-cta" href={sec.cta.href}>{sec.cta.label} <span aria-hidden="true">→</span></a>
+      {tp?.links?.length ? <ul class="tp-quick">{tp.links.map((l) => <li><a href={l.href}>{l.label} <span aria-hidden="true">→</span></a></li>)}</ul> : null}
+    </div>
+    <div>
+      {portals.length > 0 && (
+        <section class="tp-block" aria-labelledby="tp-portals">
+          <h2 id="tp-portals">Official portals</h2>
+          <p class="muted">Each link opens the official government site. BECCI checked it on the date shown.</p>
+          <ul class="tp-portals">{portals.map((p) => (
+            <li><a class="tp-portal" href={p.url} rel="noopener">
+              <span class="tp-portal__n">{p.name}</span>
+              <span class="tp-portal__m">{p.authority} · {p.geography} · checked {new Date(`${p.checked}T00:00:00Z`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}</span>
+              <span class="tp-portal__go ext">Open portal</span>
+            </a></li>
+          ))}</ul>
+        </section>
+      )}
+
+      {isIndex ? (
+        <section class="tp-block" aria-labelledby="tp-topics">
+          <h2 id="tp-topics">In this section</h2>
+          <ul class="tp-grid">{siblings.map((x) => (
+            <li><a class="tp-card" href={topicHref(x)}><span class="tp-card__t">{x.title}</span><span class="tp-card__d">{x.lede}</span><span class="tp-card__go" aria-hidden="true">→</span></a></li>
+          ))}</ul>
+        </section>
+      ) : (
+        <section class="tp-block" aria-labelledby="tp-outline">
+          <h2 id="tp-outline">What this page will cover</h2>
+          <p class="muted">{sec.status === 'live' ? 'Each listing in this category will carry:' : 'Once BECCI publishes it, this page will carry:'}</p>
+          <ol class="tp-outline">{sec.outline.map(([h, d], i) => <li><span class="tp-outline__n">{String(i + 1).padStart(2, '0')}</span><span><strong>{h}</strong><span>{d}</span></span></li>)}</ol>
+          {sec.status !== 'live' && portals.length === 0 && (
+            <Pending label={sec.note} icon={sec.icon} action={{ label: sec.cta.label, href: sec.cta.href }}>Details are added here as soon as BECCI confirms them. Nothing on this page is an offer until it is listed.</Pending>
+          )}
+        </section>
+      )}
+
+      {isIndex && (
+        <section class="tp-block" aria-labelledby="tp-outline2">
+          <h2 id="tp-outline2">What each page will cover</h2>
+          <ol class="tp-outline">{sec.outline.map(([h, d], i) => <li><span class="tp-outline__n">{String(i + 1).padStart(2, '0')}</span><span><strong>{h}</strong><span>{d}</span></span></li>)}</ol>
+        </section>
+      )}
+
+      <section class="tp-block" aria-labelledby="tp-more">
+        <h2 id="tp-more">{isIndex ? 'Related pages' : `More in ${sec.name}`}</h2>
+        <ul class="tp-more">
+          {!isIndex && others.map((x) => <li><a href={topicHref(x)}>{x.title}</a></li>)}
+          {sec.related.map((l) => <li><a href={l.href}><Icon name="arrow" size={14} /> {l.label}</a></li>)}
+        </ul>
+      </section>
+    </div>
+  </div></section>
+</Base>
+<style>
+  .tp-side { display: grid; gap: var(--s-4); align-content: start; position: sticky; top: calc(140px + var(--s-4)); }
+  .tp-cta { justify-self: start; }
+  .tp-quick { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+  .tp-quick a { font-weight: 600; color: var(--royal); }
+  .tp-block { margin-bottom: var(--s-7); }
+  .tp-block > h2 { font-size: var(--fs-xl); margin-bottom: var(--s-2); }
+  .tp-block > p { margin: 0 0 var(--s-4); }
+  .tp-portals { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
+  .tp-portal { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--s-4); align-items: center; padding: var(--s-4); border-radius: var(--radius-sm); border: 1px solid rgb(10 35 82 / 12%); background: var(--white); color: var(--midnight); text-decoration: none; transition: border-color 160ms, transform 200ms var(--ease); }
+  .tp-portal:hover { border-color: var(--midnight); transform: translateY(-2px); text-decoration: none; }
+  .tp-portal__n { font-weight: 700; }
+  .tp-portal__m { grid-column: 1; color: var(--slate); font-size: var(--fs-sm); }
+  .tp-portal__go { grid-column: 2; grid-row: 1 / span 2; font-weight: 600; color: var(--royal); white-space: nowrap; }
+  .tp-outline { list-style: none; margin: 0 0 var(--s-5); padding: 0; border-top: var(--hair); }
+  .tp-outline li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: var(--s-3); padding: var(--s-3) 0; border-bottom: var(--hair); }
+  .tp-outline__n { font-weight: 700; color: #A9874C; font-variant-numeric: tabular-nums; }
+  .tp-outline strong { display: block; color: var(--midnight); }
+  .tp-outline li > span:last-child > span { color: var(--slate); font-size: var(--fs-sm); }
+  .tp-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--s-3); }
+  .tp-card { position: relative; display: grid; gap: 6px; height: 100%; padding: var(--s-4) var(--s-5) var(--s-4) var(--s-4); border-radius: var(--radius-sm); border: 1px solid rgb(10 35 82 / 12%); background: var(--white); color: var(--midnight); text-decoration: none; transition: border-color 160ms, transform 200ms var(--ease); }
+  .tp-card:hover { border-color: var(--midnight); transform: translateY(-2px); text-decoration: none; }
+  .tp-card__t { font-weight: 700; }
+  .tp-card__d { color: var(--slate); font-size: var(--fs-sm); line-height: 1.45; }
+  .tp-card__go { position: absolute; top: var(--s-4); right: var(--s-4); color: var(--royal); }
+  .tp-more { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .tp-more a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 var(--s-3); border-radius: 999px; border: 1px solid rgb(10 35 82 / 14%); background: var(--white); color: var(--midnight); font-weight: 600; font-size: var(--fs-sm); text-decoration: none; }
+  .tp-more a:hover { border-color: var(--midnight); text-decoration: none; }
+  @media (max-width: 960px) { .tp-side { position: static; } }
+</style>
