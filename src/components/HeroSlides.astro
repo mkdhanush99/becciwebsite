@@ -1,0 +1,239 @@
+---
+// Homepage hero slider. Slide 1 is the BECCI hero (the slot); the client's scheme banners follow (Dec 2026).
+// Banner images load only after the page has loaded, so the hero stays first. Without JavaScript only the hero shows.
+// Autoplay pauses on hover, on keyboard focus, when the tab is hidden, and with the pause button;
+// with reduced motion it never autoplays and slides fade instead of sliding.
+type Banner = { key: string; label: string; href: string; cta: string; alt: string };
+const banners: Banner[] = [
+  { key: 'ap', label: 'Andhra Pradesh MSME schemes', href: '/schemes', cta: 'Explore schemes',
+    alt: 'Andhra Pradesh Government MSME Schemes and Incentives 2024 to 2029: AP MSME and Entrepreneur Development Policy 4.0, capital investment subsidy, stamp duty, land conversion and power cost reimbursement, net SGST reimbursement, skill, quality certification and technology upgradation support, local raw material procurement subsidy, and the AP MSME ONE portal.' },
+  { key: 'tg', label: 'Telangana MSME schemes', href: '/schemes?area=Telangana', cta: 'Telangana schemes',
+    alt: 'Telangana MSME Schemes and Incentives: Telangana MSME Policy 2024, capital investment subsidy, power cost and stamp duty reimbursement, land cost rebate, land conversion charge reimbursement, Pavala Vaddi interest subsidy, seed capital assistance, skill upgradation, quality certification and patent support, and TS-iPASS approvals.' },
+  { key: 'central', label: 'Central Government schemes', href: '/schemes?level=Central', cta: 'Central schemes',
+    alt: 'Government schemes for MSMEs and entrepreneurs: PMEGP, CGTMSE, PM MUDRA Yojana, Stand-Up India, PM Vishwakarma, PM SVANidhi, Startup India, GeM and Udyam Registration.' },
+];
+const total = banners.length + 1;
+const names = ['BECCI', ...banners.map((b) => b.label)];
+---
+<div class="hs" data-hs aria-roledescription="carousel" aria-label="Highlights" role="region">
+  <div class="hs__track" data-hs-track aria-live="off">
+    <div class="hs__slide hs__slide--hero" data-hs-slide data-dwell="10000" role="group" aria-roledescription="slide" aria-label={`1 of ${total}: BECCI`}>
+      <slot />
+    </div>
+    {banners.map((b, i) => (
+      <div class="hs__slide hs__slide--banner" data-hs-slide data-dwell="7000" role="group" aria-roledescription="slide" aria-label={`${i + 2} of ${total}: ${b.label}`} hidden>
+        <img class="hs__bg" data-srcset={`/images/banners/${b.key}-960.webp 960w`} sizes="100vw" alt="" aria-hidden="true" width="1920" height="745" decoding="async" />
+        <a class="hs__frame" href={b.href}>
+          <img data-srcset={`/images/banners/${b.key}-960.webp 960w, /images/banners/${b.key}-1280.webp 1280w, /images/banners/${b.key}-1920.webp 1920w`}
+            sizes="100vw" alt={b.alt} width="1920" height="745" decoding="async" />
+        </a>
+        <a class="hs__cta" href={b.href}>{b.cta}<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    ))}
+  </div>
+
+
+  <div class="hs__bar" data-hs-bar hidden>
+    <button class="hs__arrow hs__arrow--prev" type="button" data-hs-prev aria-label="Previous slide">
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+    <button class="hs__play" type="button" data-hs-play aria-label="Pause slides">
+      <svg class="hs__i-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.5v9M10 2.5v9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <svg class="hs__i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.2v9.6L11.8 7z" fill="currentColor"/></svg>
+    </button>
+    <ol class="hs__dots">
+      {names.map((n, i) => (
+        <li><button type="button" class="hs__dot" data-hs-dot={i} aria-label={`Show slide ${i + 1}: ${n}`} aria-current={i === 0 ? 'true' : undefined}><span class="hs__fill"></span></button></li>
+      ))}
+    </ol>
+    <span class="hs__count" aria-hidden="true"><b data-hs-num>1</b> / {total}</span>
+    <button class="hs__arrow hs__arrow--next" type="button" data-hs-next aria-label="Next slide">
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-hs]');
+  if (root) {
+    const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-hs-slide]'));
+    const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-hs-dot]'));
+    const play = root.querySelector<HTMLButtonElement>('[data-hs-play]')!;
+    const num = root.querySelector<HTMLElement>('[data-hs-num]')!;
+    const track = root.querySelector<HTMLElement>('[data-hs-track]')!;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const n = slides.length;
+    let cur = 0, busy = false, paused = reduce, hold = 0, timer = 0, started = 0, left = 0;
+
+    root.classList.add('is-js');
+    root.querySelectorAll<HTMLElement>('[data-hs-bar]').forEach((el) => (el.hidden = false));
+    slides.forEach((s, i) => { s.hidden = false; if (i) { s.inert = true; s.setAttribute('aria-hidden', 'true'); } });
+
+    // Load the banners only after the hero is up, so the hero stays the first thing that loads.
+    const loadImages = () => root.querySelectorAll<HTMLImageElement>('img[data-srcset]').forEach((img) => {
+      img.srcset = img.dataset.srcset!; img.removeAttribute('data-srcset');
+      if (img.classList.contains('hs__bg')) return;
+      img.addEventListener('load', () => img.closest('.hs__slide')?.classList.add('is-loaded'), { once: true });
+      if (img.complete && img.naturalWidth) img.closest('.hs__slide')?.classList.add('is-loaded');
+    });
+    if (document.readyState === 'complete') setTimeout(loadImages, 300); else addEventListener('load', () => setTimeout(loadImages, 300), { once: true });
+
+    // On phones the slides differ in height, so the frame follows the active slide.
+    const fit = () => { root.style.height = matchMedia('(max-width: 760px)').matches ? `${slides[cur].offsetHeight}px` : ''; };
+    addEventListener('resize', fit); new ResizeObserver(fit).observe(slides[0]); fit();
+
+    const dwell = (i: number) => Number(slides[i].dataset.dwell) || 7000;
+    const setFill = (i: number, ms: number, from = 0) => {
+      dots.forEach((d) => d.style.removeProperty('--hs-ms'));
+      const d = dots[i];
+      d.classList.remove('is-run'); void d.offsetWidth;
+      d.style.setProperty('--hs-ms', `${ms}ms`); d.style.setProperty('--hs-from', String(from));
+      if (!paused && !hold) d.classList.add('is-run');
+    };
+    const schedule = (ms = dwell(cur)) => {
+      clearTimeout(timer);
+      if (paused || hold) return;
+      started = performance.now(); left = ms;
+      timer = window.setTimeout(() => {
+        // On phones the height changes between slides, so only move on its own while the slider is at the top of the page.
+        if (matchMedia('(max-width: 760px)').matches && scrollY > 40) { schedule(dwell(cur)); return; }
+        go(cur + 1, 1);
+      }, ms);
+      setFill(cur, ms, 1 - ms / dwell(cur));
+    };
+    const stop = () => {
+      clearTimeout(timer);
+      if (started) left = Math.max(600, left - (performance.now() - started));
+      started = 0;
+      const d = dots[cur]; const w = getComputedStyle(d.querySelector('.hs__fill')!).transform;
+      d.classList.remove('is-run'); d.style.setProperty('--hs-hold', w === 'none' ? 'scaleX(0)' : w);
+    };
+    const resume = () => { dots[cur].style.removeProperty('--hs-hold'); schedule(left || dwell(cur)); };
+
+    function go(to: number, dir: number) {
+      const next = (to + n) % n;
+      if (next === cur || busy) return;
+      const a = slides[cur], b = slides[next];
+      busy = true;
+      b.inert = false; b.removeAttribute('aria-hidden');
+      a.inert = true; a.setAttribute('aria-hidden', 'true');
+      root.classList.add('is-moving');
+      const ease = 'cubic-bezier(0.65, 0, 0.35, 1)', ms = reduce ? 1 : 760;
+      const anims = reduce
+        ? [b.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250 })]
+        : [
+            a.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${-dir * 100}%)` }], { duration: ms, easing: ease, fill: 'forwards' }),
+            b.animate([{ transform: `translateX(${dir * 100}%)` }, { transform: 'translateX(0)' }], { duration: ms, easing: ease, fill: 'forwards' }),
+          ];
+      b.classList.add('is-active'); a.classList.remove('is-active');
+      cur = next; fit();
+      dots.forEach((d, k) => { if (k === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); d.classList.remove('is-run'); d.style.removeProperty('--hs-hold'); });
+      num.textContent = String(cur + 1);
+      Promise.all(anims.map((x) => x.finished)).then(() => { anims.forEach((x) => x.cancel()); root.classList.remove('is-moving'); busy = false; });
+      left = 0; schedule();
+      if (matchMedia('(max-width: 760px)').matches) { const top = root.getBoundingClientRect().top; if (top < 0) scrollBy({ top: top - 72, behavior: reduce ? 'auto' : 'smooth' }); }
+    }
+    slides[0].classList.add('is-active');
+
+    root.querySelector('[data-hs-prev]')!.addEventListener('click', () => go(cur - 1, -1));
+    root.querySelector('[data-hs-next]')!.addEventListener('click', () => go(cur + 1, 1));
+    dots.forEach((d, i) => d.addEventListener('click', () => go(i, i > cur ? 1 : -1)));
+    const setPlay = () => { root.toggleAttribute('data-paused', paused); play.setAttribute('aria-label', paused ? 'Play slides' : 'Pause slides'); };
+    play.addEventListener('click', () => { paused = !paused; setPlay(); if (paused) stop(); else resume(); });
+    setPlay();
+
+    // Hold while someone is reading: pointer over the slider, keyboard focus inside it, or the tab in the background.
+    const holdOn = () => { if (!hold++) stop(); };
+    const holdOff = () => { if (hold && !--hold) resume(); };
+    root.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') holdOn(); });
+    root.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') holdOff(); });
+    root.addEventListener('focusin', (e) => { if ((e.target as HTMLElement).matches(':focus-visible') && !root.dataset.kb) { root.dataset.kb = '1'; holdOn(); } });
+    root.addEventListener('focusout', (e) => { if (!root.contains(e.relatedTarget as Node) && root.dataset.kb) { delete root.dataset.kb; holdOff(); } });
+    document.addEventListener('visibilitychange', () => (document.hidden ? holdOn() : holdOff()));
+
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1, 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1, -1); }
+    });
+
+    // Swipe on touch screens; a vertical drag keeps scrolling the page.
+    let x0 = 0, y0 = 0, tracking = false;
+    track.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') return; x0 = e.clientX; y0 = e.clientY; tracking = true; }, { passive: true });
+    track.addEventListener('pointerup', (e) => {
+      if (!tracking) return; tracking = false;
+      const dx = e.clientX - x0, dy = e.clientY - y0;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) go(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+    }, { passive: true });
+    track.addEventListener('pointercancel', () => (tracking = false));
+    track.addEventListener('click', (e) => { if (busy) e.preventDefault(); }, true);
+
+    schedule();
+  }
+</script>
+
+<style>
+  .hs { position: relative; z-index: 2; isolation: isolate; overflow: hidden; border-radius: 0 0 40px 40px; background: #030a18; transition: height 600ms cubic-bezier(0.65, 0, 0.35, 1); }
+  .hs__track { display: grid; touch-action: pan-y; }
+  .hs__slide { grid-area: 1 / 1; min-width: 0; }
+  .hs.is-js .hs__slide:not(.is-active) { visibility: hidden; }
+  .hs.is-js.is-moving .hs__slide { visibility: visible; }
+
+  /* Banner slides: the client's banners (1920 x 745) shown whole, never cropped. The image sits above the control row;
+     a blurred copy of it fills any space around it. */
+  .hs__slide--banner { position: relative; overflow: hidden; background: #071c4a; }
+  .hs__bg { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; filter: blur(32px) saturate(1.15) brightness(0.55); opacity: 0; transition: opacity 600ms ease; }
+  .hs__slide.is-loaded .hs__bg { opacity: 1; }
+  .hs__frame { position: absolute; inset: 0 0 calc(40px + 84px) 0; display: block; }
+  .hs__frame img { display: block; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity 500ms ease; filter: drop-shadow(0 24px 40px rgb(0 0 0 / 45%)); }
+  .hs__slide.is-loaded .hs__frame img { opacity: 1; }
+  .hs__frame::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 6%), transparent) -100% 0 / 60% 100% no-repeat; }
+  .hs__slide:not(.is-loaded) .hs__frame::after { animation: hs-shimmer 1.4s linear infinite; }
+  .hs.is-js .hs__slide.is-loaded .hs__frame::after { content: none; }
+  @keyframes hs-shimmer { to { background-position: 200% 0; } }
+  .hs__frame:focus-visible { outline: 3px solid var(--gold); outline-offset: -6px; }
+  .hs__cta { position: absolute; z-index: 2; left: var(--gutter); bottom: calc(40px + 16px); display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px;
+    background: #fff; color: var(--midnight); font: 700 0.9375rem/1 var(--font-display); text-decoration: none; box-shadow: 4px 4px 0 var(--midnight); transition: transform 180ms ease, background 180ms ease; }
+  .hs__cta:hover { background: var(--cyan-soft); transform: translateY(-1px); }
+  .hs__cta:active { transform: translateY(1px); box-shadow: 2px 2px 0 var(--midnight); }
+  .hs__cta svg { transition: transform 180ms ease; } .hs__cta:hover svg { transform: translateX(3px); }
+
+  /* Previous and next sit in the control row, so they never cover a banner. */
+  .hs__arrow { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; cursor: pointer; padding: 0; color: #fff; background: rgb(255 255 255 / 10%); border: 1px solid rgb(255 255 255 / 22%); transition: background 180ms ease, color 180ms ease, transform 180ms ease; }
+  .hs__arrow svg { width: 16px; height: 16px; }
+  .hs__arrow:hover { background: var(--gold); color: var(--midnight); border-color: var(--gold); }
+  .hs__arrow:active { transform: scale(0.92); }
+  .hs__arrow:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  /* Bar: pause, one pill per slide filling over its time, and the count. */
+  .hs__bar { position: absolute; z-index: 3; left: 50%; bottom: calc(40px + 16px); transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 6px; border-radius: 999px;
+    background: rgb(3 10 24 / 55%); border: 1px solid rgb(255 255 255 / 14%); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: #dbe6fb; }
+  .hs__play { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; border: 0; cursor: pointer; color: var(--midnight); background: #fff; transition: background 180ms ease, transform 180ms ease; }
+  .hs__play:hover { background: var(--gold); } .hs__play:active { transform: scale(0.92); }
+  .hs__play:focus-visible, .hs__dot:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .hs__i-play { display: none; } .hs[data-paused] .hs__i-play { display: block; } .hs[data-paused] .hs__i-pause { display: none; }
+  .hs__dots { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+  .hs__dot { position: relative; display: block; width: 28px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; transition: width 300ms cubic-bezier(0.65, 0, 0.35, 1); }
+  .hs__dot::before, .hs__fill { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; border-radius: 4px; }
+  .hs__dot::before { background: rgb(255 255 255 / 30%); transition: background 180ms ease; }
+  .hs__dot:hover::before { background: rgb(255 255 255 / 55%); }
+  .hs__dot[aria-current] { width: 56px; }
+  .hs__fill { background: var(--gold); transform-origin: left; transform: scaleX(0); }
+  .hs__dot[aria-current] .hs__fill { transform: var(--hs-hold, scaleX(1)); }
+  .hs__dot.is-run .hs__fill { animation: hs-fill var(--hs-ms) linear forwards; }
+  @keyframes hs-fill { from { transform: scaleX(var(--hs-from, 0)); } to { transform: scaleX(1); } }
+  .hs__count { white-space: nowrap; font: 600 0.8125rem/1 var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: 0.04em; color: #b9c9e8; }
+  .hs__count b { color: #fff; font-weight: 700; }
+
+  @media (max-width: 760px) {
+    .hs { border-radius: 0 0 24px 24px; }
+    .hs.is-js .hs__track { display: block; position: relative; }
+    .hs.is-js .hs__slide { position: absolute; top: 0; left: 0; width: 100%; }
+    .hs.is-js .hs__slide--hero { position: relative; }
+    .hs.is-js .hs__slide--hero:not(.is-active) { position: absolute; }
+    .hs__slide--banner { container-type: normal; padding: 0 0 calc(24px + 64px + 52px); }
+    .hs__frame { position: relative; inset: auto; aspect-ratio: 1920 / 745; }
+    .hs__cta { left: var(--gutter); right: var(--gutter); bottom: calc(24px + 60px); justify-content: center; }
+    .hs__bar { bottom: calc(24px + 10px); gap: 8px; padding-right: 12px; }
+    .hs__dot { width: 20px; } .hs__dot[aria-current] { width: 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .hs, .hs__dot { transition: none; } }
+</style>

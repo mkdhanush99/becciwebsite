@@ -5,6 +5,7 @@ import InfinityRule from '../components/InfinityRule.astro';
 import AdvisorsStrip from '../components/AdvisorsStrip.astro';
 import Testimonials from '../components/Testimonials.astro';
 import Icon from '../components/Icon.astro';
+import HeroSlides from '../components/HeroSlides.astro';
 import Illo from '../components/Illo.astro';
 import { schemeLogos } from '../data/scheme-logos';
 import { site, audiences, advisors, events, news, stats, story } from '../data/site';
@@ -59,6 +60,7 @@ const more = [
 ];
 ---
 <Base title="Home">
+  <HeroSlides>
   <section class="h-hero on-dark">
     <div class="h-hero__bg" aria-hidden="true"></div>
     <div class="wrap h-hero__grid">
@@ -92,6 +94,7 @@ const more = [
       <ul class="wrap h-sources__list">{portals.map((p) => <li>{p.name}</li>)}</ul>
     </div>
   </section>
+  </HeroSlides>
 
   <section class="h-motto h-motto--cards" aria-label="The BECCI story">
     <div class="h-bc-pin" data-bc-pin><div class="h-bc-stick">
@@ -456,7 +459,7 @@ const more = [
   .h-film.is-gl .h-film__c { display: block; position: absolute; top: 0; left: -6%; width: 112%; height: 100%;
     -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 66%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 66%, transparent 100%); }
 
-  .h-sources { position: relative; margin-top: var(--s-6); padding: var(--s-4) 0 calc(var(--s-6) + 40px); overflow: hidden; border-top: 1px solid rgb(255 255 255 / 16%); }
+  .h-sources { position: relative; margin-top: var(--s-6); padding: var(--s-4) 0 calc(var(--s-6) + 40px + 56px); overflow: hidden; border-top: 1px solid rgb(255 255 255 / 16%); }
   .h-sources__label { margin: 0 auto var(--s-3); font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #c5d6f6; }
   .h-sources__list { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); list-style: none; padding: 0; margin-top: 0; margin-bottom: 0; }
   .h-sources li { font: 500 var(--fs-base)/1.4 var(--font-display); color: #fff; }
