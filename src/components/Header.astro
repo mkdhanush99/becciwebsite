@@ -10,6 +10,7 @@ import SearchBox from './SearchBox';
 import '../styles/tailwind.css';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isIn = (href: string) => path === href || path.startsWith(href + '/');
+const isTab = (t: { href: string; also?: string[] }) => [t.href, ...(t.also ?? [])].some(isIn);
 ---
 <header class="site-header" data-header>
   <div class="wrap site-header__bar">
@@ -28,7 +29,7 @@ const isIn = (href: string) => path === href || path.startsWith(href + '/');
     <ul class="wrap tabs-nav__in">
       {menu.map((t, i) => (
         <li class="nav-item">
-          <a class="tab" href={t.href} aria-current={isIn(t.href) ? 'page' : undefined} aria-expanded="false" aria-controls={`tab-card-${i}`}>{t.label}<svg class="tab__chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="tab" href={t.href} aria-current={isTab(t) ? 'page' : undefined} aria-expanded="false" aria-controls={`tab-card-${i}`}>{t.label}<svg class="tab__chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <div class="mp" id={`tab-card-${i}`} style={`--cols:${Math.max(4, ...t.groups.map((g) => g.links.length))}`}>
             <div class="wrap mp__in">
               <ul class="mp__rows">
