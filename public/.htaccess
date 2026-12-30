@@ -1,0 +1,4 @@
+# One address for the site: send www.becci.in to becci.in, keeping the path and query.
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.becci\.in$ [NC]
+RewriteRule ^ https://becci.in%{REQUEST_URI} [R=301,L]
