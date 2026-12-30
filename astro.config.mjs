@@ -1,5 +1,7 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
+import sitemap from '@astrojs/sitemap';
+import { opportunities } from './src/data/opportunities.ts';
 
 // Browser scripts: files up to 6 KB are written into the HTML, so a page loads one script file (the site search);
 // script files get a plain hashed name, not the component's name; no source maps are published.
@@ -19,10 +21,13 @@ const clientScripts = {
   },
 };
 
+// Sitemap: every page except the 404 page and the /opportunities/ copies of schemes (their canonical is /schemes/).
+const schemeCopies = new Set(opportunities.filter((o) => o.scheme && o.categories.includes('schemes')).map((o) => `https://becci.in/opportunities/${o.slug}/`));
+
 export default defineConfig({
   site: 'https://becci.in',
   trailingSlash: 'ignore',
   build: { format: 'directory' },
-  integrations: [clientScripts],
+  integrations: [clientScripts, sitemap({ filter: (page) => !page.includes('/404') && !schemeCopies.has(page) })],
   vite: { plugins: [tailwindcss()] },
 });

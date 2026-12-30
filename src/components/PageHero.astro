@@ -12,12 +12,18 @@ const { title, lede, note, variant = 'editorial', tone, icon, illo, crumbs = [] 
 const feature = variant === 'feature';
 const t = tone ?? (feature ? 'midnight' : 'ivory');
 const n = title.split(' ').length;
+// Breadcrumb structured data, from the same crumbs the page shows.
+// Live URLs end in a slash (the server redirects the others), so breadcrumb links do too.
+const slash = (u: URL) => `${u.origin}${u.pathname.endsWith('/') ? u.pathname : `${u.pathname}/`}`;
+const here = new URL(Astro.url.pathname, Astro.site ?? 'https://becci.in').href;
+const crumbLd = crumbs.length ? JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ name: 'Home', href: '/' }, ...crumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label ?? c.name, item: c.href ? slash(new URL(c.href, 'https://becci.in')) : here })) }).replace(/</g, '\\u003c') : '';
 ---
 <header class:list={['page-hero', `page-hero--${variant}`, `page-hero--t-${t}`, (icon || illo) && 'page-hero--spot', feature && 'on-dark']}>
   <div class="lux" aria-hidden="true"><span class="lux__a"></span><span class="lux__b"></span></div>
   <div class="wrap page-hero__inner">
     <div class="page-hero__copy">
       {crumbs.length > 0 && (
+        <script type="application/ld+json" set:html={crumbLd} />
         <nav class="crumbs" aria-label="Breadcrumb">
           <a href="/">Home</a>{crumbs.map((c) => <><span aria-hidden="true"> / </span>{c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</>)}
         </nav>

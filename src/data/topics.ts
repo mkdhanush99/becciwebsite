@@ -9,11 +9,11 @@ export type Status = 'planned' | 'awaiting' | 'live';
 export type TopicLink = { label: string; href: string };
 export interface Section {
   key: string; base: string; name: string; tone: 'ivory' | 'ice' | 'sky' | 'cyan'; icon: string;
-  status: Status; note: string; statusText: string; outline: [string, string][];
+  status: Status; note: string; statusText: string; outline: [string, string][]; /** Browser and search title of the section page. */ seoTitle?: string;
   related: TopicLink[]; cta: TopicLink; intro: string;
 }
 export interface Topic {
-  section: string; slug: string; title: string; lede: string; portals?: Portal[]; links?: TopicLink[];
+  section: string; slug: string; title: string; lede: string; /** Browser and search title, when the heading alone is too short. */ seoTitle?: string; portals?: Portal[]; links?: TopicLink[];
   /** The subheadings the client's header document (Final Header document, v1.0) lists for this page. */
   outline?: string[];
   /** Overrides the section's status for this page. */
@@ -54,7 +54,7 @@ export const sections: Section[] = [
     outline: [['Tender Overview', 'What is being bought.'], ['Issuing Authority', 'Who issued it.'], ['Tender Eligibility', 'Who may bid.'], ['Estimated Value', 'The published value, where stated.'], ['Important Dates', 'Opening and closing dates.'], ['Required Documents', 'What to submit.'], ['Application & Bid Submission', 'How to bid.'], ['Official Tender Link', 'The tender on the issuing portal.']],
     related: [{ label: 'Tender finder', href: '/opportunities/tenders' }, { label: 'How we check listings', href: '/opportunities/about-data' }, { label: 'All opportunities', href: '/opportunities' }],
     cta: { label: 'Open the tender finder', href: '/opportunities/tenders' } },
-  { key: 'enterprise-opportunities', base: '/enterprise-opportunities', name: 'Opportunities', tone: 'sky', icon: 'jobs', status: 'live', note: 'Official portals',
+  { key: 'enterprise-opportunities', base: '/enterprise-opportunities', name: 'Opportunities', seoTitle: 'Internships, Apprenticeships & Training', tone: 'sky', icon: 'jobs', status: 'live', note: 'Official portals',
     intro: 'Career, education, training and skill-development opportunities.',
     statusText: 'BECCI does not yet receive an authorised feed for openings, so no individual openings are listed. The official portals below are checked by BECCI.',
     outline: [['Opportunity Overview', 'What is on offer.'], ['Who Can Apply', 'Who it is for.'], ['Eligibility Criteria', 'The conditions to meet.'], ['Benefits', 'What you receive.'], ['Important Dates', 'When to apply.'], ['Application Procedure', 'The steps to apply.'], ['Official Application Link', 'Where to apply.']],
@@ -117,8 +117,8 @@ export const topics: Topic[] = [
   t('membership', 'find-a-member', 'Find a Member', 'Search registered BECCI members by name, profession, business name or category, and filter by membership category, State, district and sector.', { status: 'planned', note: 'Coming with the member portal', statusText: 'The Member Directory opens once members have published their profiles on the member portal. Only details a member chooses to show will appear.', outline: ['Search All Members', 'Browse All Registered Members', 'Search by Name', 'Search by Profession', 'Search by Business Name', 'Search by Business Category', 'Filter by Membership Category', 'Filter by State', 'Filter by District', 'Filter by Sector or Industry'] }),
   t('membership', 'categories', 'Membership Categories', 'Four ways to be part of BECCI: Free, Affiliate, Associate and Biz Connect membership.', { outline: ['Free Membership', 'Affiliate Membership', 'Associate Membership', 'Biz Connect Membership'], links: [{ label: 'Free Membership', href: '/membership/free-registration' }, { label: 'Affiliate Membership', href: '/membership/affiliate' }, { label: 'Associate Membership', href: '/membership/associate' }, { label: 'Biz Connect Membership', href: '/biz-connect/eligibility' }, { label: 'Membership fees', href: '/membership-fees' }] }),
   t('membership', 'free-registration', 'Free BC/OBC Registration', 'Registration for entrepreneurs, professionals and aspiring founders from the Central OBC list or a State BC/OBC list, at no cost.', { links: [{ label: 'Check who can join', href: '/membership#eligibility' }] }),
-  t('membership', 'affiliate', 'Affiliate Membership', 'A paid category that registered members can move up to from their account on the member portal.', { links: [{ label: 'Upgrading your membership', href: '/membership#upgrade' }] }),
-  t('membership', 'associate', 'Associate Membership', 'A paid category that registered members can move up to from their account on the member portal.', { links: [{ label: 'Upgrading your membership', href: '/membership#upgrade' }] }),
+  t('membership', 'affiliate', 'Affiliate Membership', 'A paid category at ₹999 a year, which registered members can move up to from their account on the member portal.', { links: [{ label: 'Upgrading your membership', href: '/membership#upgrade' }] }),
+  t('membership', 'associate', 'Associate Membership', 'A paid category at ₹9,999 for life plus ₹500 a year renewal, which registered members can move up to from the member portal.', { links: [{ label: 'Upgrading your membership', href: '/membership#upgrade' }] }),
   t('membership', 'digital-passport', 'Member Profiles & Digital Passport', 'Every member gets a Digital Business Passport on the member portal: one link, a QR code and a PDF to share with customers.', { links: [{ label: 'Sign in to see your passport', href: 'https://member.becci.in/sign-in' }] }),
   // Biz Connect
   t('biz-connect', 'how-it-works', 'How Biz Connect Works', 'Chapters with one member per business category, weekly meetings, one-to-one networking and referrals, run through the Biz Connect app.', { outline: ['Business Networking Model', 'Business Category Representation', 'Weekly Meeting Concept', 'One-to-One Networking', 'Business Exchange and Referrals', 'Role of the Native App'] }),
@@ -136,7 +136,7 @@ export const topics: Topic[] = [
   // Marketplace
   t('marketplace', 'business-directory', 'Businesses', 'Business listings and profiles, by category, industry and location. Every business has one main profile, with its products and services linked to it.', { outline: ['Business Listings', 'Business Profiles', 'Business Categories', 'Industry-Wise Businesses', 'Location-Wise Businesses'] }),
   t('marketplace', 'product-directory', 'Products', 'Products offered by approved businesses, each linked to its business profile.', { outline: ['All Products', 'Product Categories', 'Products by Industry', 'Products by Location'] }),
-  t('marketplace', 'services-directory', 'Services', 'Professional and business services offered by approved businesses.', { outline: ['All Services', 'Professional Services', 'Business Services Offered by Companies', 'Services by Category', 'Services by Location'] }),
+  t('marketplace', 'services-directory', 'Services', 'Professional and business services offered by approved businesses.', { outline: ['All Services', 'Professional Services', 'Business Services Offered by Companies', 'Services by Category', 'Services by Location'], seoTitle: 'Services in the BECCI Marketplace' }),
   t('marketplace', 'listings', 'Business Listings', 'How a member business appears in the Marketplace, and the rules every listing follows.'),
   t('marketplace', 'discover', 'Discover Enterprises', 'Browse member enterprises by sector and place.'),
   t('marketplace', 'promote', 'Promote Your Business', 'Submit a business listing with its products and services, or promote a listing you already have.', { outline: ['Submit a Business Listing', 'Submit Products', 'Submit Services', 'Upgrade or Promote a Listing', 'Listing Application Status'] }),

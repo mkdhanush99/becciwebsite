@@ -34,7 +34,7 @@ const lead = status === 'live' ? 'What is here today.' : status === 'planned' ? 
 const crumbs = isIndex ? [{ label: sec.name }] : [{ label: sec.name, href: sec.base }, { label: tp!.title }];
 const portals = tp?.portals ?? (isIndex ? [...new Map(siblings.flatMap((x) => x.portals ?? []).map((p) => [p.name, p])).values()] : []);
 ---
-<Base title={title} description={`${lede} ${status === 'live' ? '' : note + '.'}`.trim()}>
+<Base title={tp ? (tp.seoTitle ?? title) : (sec.seoTitle ?? title)} description={`${lede} ${status === 'live' ? '' : note + '.'}`.trim()}>
   <PageHero tone={sec.tone} icon={sec.icon} note={note} title={title} lede={lede} crumbs={crumbs} />
 
   <section class="section"><div class="wrap two-col">

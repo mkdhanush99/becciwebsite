@@ -15,7 +15,7 @@ const logo = schemeLogos[o.slug];
 const cat = CATEGORY_META[primary];
 const notStated = 'Not stated by the official source.';
 ---
-<Base title={o.title} description={o.summary}>
+<Base title={o.title} description={o.summary} canonical={o.scheme && o.categories.includes('schemes') ? `/schemes/${o.slug}/` : undefined}>
   <div class="detail-top">
     <div class="wrap">
       <a class="back" href={cat.path} data-back>← Back to {cat.label}</a>
