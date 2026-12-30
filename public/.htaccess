@@ -6,6 +6,10 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^(.*[^/])$ https://becci.in/$1/ [R=301,L]
 RewriteCond %{HTTP_HOST} ^www\.becci\.in$ [NC]
 RewriteRule ^ https://becci.in%{REQUEST_URI} [R=301,L]
+# Markdown for AI agents: a request that asks for text/markdown gets the page's index.md
+RewriteCond %{HTTP:Accept} text/markdown [NC]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^(.*/)?$ /$1index.md [L]
 # /index.html is the home page
 RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
 RewriteRule ^index\.html$ https://becci.in/ [R=301,L]
@@ -17,4 +21,12 @@ RewriteRule ^index\.html$ https://becci.in/ [R=301,L]
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  # Point agents at the site summary and the Markdown copy of each page (RFC 8288)
+  Header always set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
+  # The same address answers with HTML or Markdown, so caches must keep them apart
+  Header always merge Vary "Accept"
 </IfModule>
+<FilesMatch "\.md$">
+  ForceType "text/markdown; charset=utf-8"
+  Header set X-Robots-Tag "noindex"
+</FilesMatch>

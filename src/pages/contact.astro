@@ -7,7 +7,7 @@ import EnquiryForm from '../components/EnquiryForm.astro';
 import { destinations } from '../data/site';
 const has = destinations.email || destinations.phone || destinations.address;
 ---
-<Base title="Contact" description="How to contact BECCI.">
+<Base title="Contact" pageType="ContactPage" description="How to contact BECCI.">
   <PageHero tone="sky" icon="support" title="Contact BECCI" lede="Reach the right part of BECCI quickly. Use the guide below for the fastest route, or send a general enquiry." crumbs={[{ label: 'Contact' }]} />
   <section class="section"><div class="wrap">
     <h2>Who to contact for what</h2>

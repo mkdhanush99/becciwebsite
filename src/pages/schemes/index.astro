@@ -10,7 +10,7 @@ const central = schemes.filter((o) => o.level === 'Central').length;
 const state = schemes.length - central;
 const latest = schemes.map((o) => o.lastVerified).sort().at(-1);
 ---
-<Base title="Government Schemes" description="Central and State government schemes for entrepreneurs, students, artisans and groups, explained in plain language with links to the official source.">
+<Base title="Government Schemes" pageType="CollectionPage" description="Central and State government schemes for entrepreneurs, students, artisans and groups, explained in plain language with links to the official source.">
   <PageHero tone="ice" illo="finder" title="Government schemes, explained" lede="Find a scheme, read what it offers and who it is for in plain language, see what you will need, and go straight to the official portal to apply." crumbs={[{ label: 'Opportunities', href: '/opportunities' }, { label: 'Government Schemes' }]} />
 
   <section class="section gs-intro" aria-labelledby="gs-how">

@@ -22,7 +22,7 @@ const cats = [...new Set(items.map((i) => i.cat))];
 // Topics the critique asks for that need BECCI's own publishing before they can appear.
 const awaiting = ['Business news', 'MSME updates', 'Startup news', 'New laws and regulatory changes', 'Government notifications', 'Industry developments', 'Business articles', 'Videos', 'Interviews and discussions'];
 ---
-<Base title="Knowledge Centre" description="Guides, scheme explainers and official portals for entrepreneurs and business owners, searchable by topic.">
+<Base title="Knowledge Centre" pageType="CollectionPage" description="Guides, scheme explainers and official portals for entrepreneurs and business owners, searchable by topic.">
   <PageHero tone="ice" icon="knowledge" title="Learn what you need to grow" lede="Practical guides, scheme explainers and the official government portals BECCI checks, organised by topic and searchable. News, regulatory updates and videos will be added here as BECCI publishes them." crumbs={[{ label: 'Knowledge Centre' }]} />
   <section class="section" data-kc><div class="wrap">
     <div class="kc-bar">

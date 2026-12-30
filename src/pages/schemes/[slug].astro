@@ -41,8 +41,12 @@ const officialRows = [
 ].filter(Boolean) as { k: string; l: { label: string; url: string }[] }[];
 const guideline = s.links.guidelines?.[0] ?? s.links.scheme;
 const logo = schemeLogos[o.slug];
+// The scheme itself, from the same checked record the page shows.
+const serviceLd = { '@type': 'GovernmentService', name: o.title, alternateName: s.short || undefined, description: o.summary, serviceType: 'Government scheme',
+  provider: { '@type': 'GovernmentOrganization', name: o.authority }, areaServed: o.geography.join(', '),
+  url: o.applyUrl, mainEntityOfPage: new URL(`/schemes/${o.slug}/`, 'https://becci.in').href };
 ---
-<Base title={s.short ? `${s.short} — ${o.title}` : o.title} description={`${o.summary} Explained in plain language, with official links.`}>
+<Base title={s.short ? `${s.short} — ${o.title}` : o.title} description={`${o.summary} Explained in plain language, with official links.`} ld={[serviceLd]}>
   <header class="gx-hero">
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true"> / </span><a href="/opportunities">Opportunities</a><span aria-hidden="true"> / </span><a href="/schemes" data-sx-back>Government Schemes</a><span aria-hidden="true"> / </span><span aria-current="page">{s.short ?? o.title}</span></nav>
