@@ -1,4 +1,20 @@
-# One address for the site: send www.becci.in to becci.in, keeping the path and query.
+# One address for each page: becci.in, https, trailing slash. Each old form reaches it in one hop.
 RewriteEngine On
+# www.becci.in/path -> becci.in/path/ (slash added here, so there is no second hop)
+RewriteCond %{HTTP_HOST} ^www\.becci\.in$ [NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.*[^/])$ https://becci.in/$1/ [R=301,L]
 RewriteCond %{HTTP_HOST} ^www\.becci\.in$ [NC]
 RewriteRule ^ https://becci.in%{REQUEST_URI} [R=301,L]
+# /index.html is the home page
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
+RewriteRule ^index\.html$ https://becci.in/ [R=301,L]
+
+# Browser security headers
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+</IfModule>

@@ -26,7 +26,7 @@ const facts: [string, string | undefined][] = [
       {e.description?.map((para) => <p>{para}</p>)}
       {e.speakers?.length ? (<><h2>Speakers</h2><ul class="ed-speakers">{e.speakers.map((s) => <li><strong>{s.name}</strong>{s.role && <span>{s.role}</span>}</li>)}</ul></>) : null}
       {isPast && e.report && (<><h2>Event report</h2><p>{e.report}</p></>)}
-      {isPast && e.photos?.length ? <ul class="ed-photos">{e.photos.map((p) => <li><img src={p.src} alt={p.alt} loading="lazy" decoding="async" /></li>)}</ul> : null}
+      {isPast && e.photos?.length ? <ul class="ed-photos">{e.photos.map((p) => <li><img src={p.src} alt={p.alt} width="1280" height="720" loading="lazy" decoding="async" /></li>)}</ul> : null}
       {isPast && e.videoUrl && <p><a href={e.videoUrl} rel="noopener">Watch the recording</a></p>}
     </div>
     <aside class="ed-side card">

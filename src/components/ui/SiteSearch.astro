@@ -5,7 +5,13 @@
 import { SEARCH_ITEMS } from '../../data/search-items';
 import { SEARCH_ICON_PATHS } from '../../data/search-icons';
 const svg = (k: string, s = 16) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SEARCH_ICON_PATHS[k]}</svg>`;
-const data = JSON.stringify({ items: SEARCH_ITEMS, icons: SEARCH_ICON_PATHS }).replace(/</g, '\\u003c');
+// Page links end in a slash, the address each page is served at, so a result opens without a redirect.
+const slashed = (h: string) => {
+  const cut = h.search(/[?#]/);
+  const [path, rest] = cut < 0 ? [h, ''] : [h.slice(0, cut), h.slice(cut)];
+  return path.startsWith('/') && !path.endsWith('/') && !/\.[a-z0-9]+$/i.test(path) ? `${path}/${rest}` : h;
+};
+const data = JSON.stringify({ items: SEARCH_ITEMS.map((i) => (i.href ? { ...i, href: slashed(i.href) } : i)), icons: SEARCH_ICON_PATHS }).replace(/</g, '\\u003c');
 ---
 <script type="application/json" id="search-data" set:html={data} />
 <dialog class="cp" data-cp data-theme="becci" aria-label="Search BECCI">

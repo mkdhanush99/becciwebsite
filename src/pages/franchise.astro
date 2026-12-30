@@ -4,10 +4,12 @@ import PageHero from '../components/PageHero.astro';
 import Pending from '../components/Pending.astro';
 import SampleBadge from '../components/SampleBadge.astro';
 import { franchiseListings } from '../data/site';
+import { topics } from '../data/topics';
+const categories = topics.filter((t) => t.section === 'franchise');
 const kinds = ['Franchise opportunities', 'Ready-to-start business models', 'Small business ownership', 'Enterprise development models', 'Traditional business modernisation', 'Business expansion', 'Project-based enterprise'];
 ---
 <Base title="Franchise & Enterprise" description="Franchise and enterprise ownership opportunities for aspiring entrepreneurs and business owners, and what each listing will include.">
-  <PageHero tone="ice" icon="franchise" title="Practical paths to owning a business" lede="Not every entrepreneur starts from a new idea. A franchise, a proven business model or a project-based enterprise can be a faster and safer way in. This page will list such opportunities once BECCI has reviewed them." crumbs={[{ label: 'Opportunities', href: '/opportunities' }, { label: 'Franchise & Enterprise' }]} />
+  <PageHero tone="ice" icon="franchise" title="Practical paths to owning a business" lede="Not every entrepreneur starts from a new idea. A franchise, a proven business model or a project-based enterprise can be a faster and safer way in. This page will list such opportunities once BECCI has reviewed them." crumbs={[{ label: 'Business Services', href: '/services/' }, { label: 'Franchise & Enterprise' }]} />
   <section class="section"><div class="wrap two-col">
     <div><h2>Who it is for</h2></div>
     <div class="prose">
@@ -15,6 +17,10 @@ const kinds = ['Franchise opportunities', 'Ready-to-start business models', 'Sma
       <h3>Kinds of opportunity</h3>
       <ul class="tag-list">{kinds.map((k) => <li>{k}</li>)}</ul>
     </div>
+  </div></section>
+  <section class="section section--white" aria-labelledby="fr-cats"><div class="wrap two-col">
+    <div><h2 id="fr-cats">Franchise categories</h2></div>
+    <div class="prose"><ul>{categories.map((c) => <li><a href={`/franchise/${c.slug}/`}><strong>{c.title}</strong></a>: {c.lede}</li>)}</ul></div>
   </div></section>
   {franchiseListings.length > 0 && (
   <section class="section" aria-labelledby="fr-list"><div class="wrap">
