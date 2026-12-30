@@ -1,5 +1,5 @@
 /*
- * Tailwind for React components in src/components/ui (shadcn structure).
+ * Tailwind for the components in src/components/ui (the site search panel).
  * Imported only by pages that mount those components. No preflight, so the site's own CSS is untouched.
  * Utilities are generated only from src/components/ui.
  */

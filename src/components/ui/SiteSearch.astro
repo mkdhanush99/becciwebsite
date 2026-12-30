@@ -1,0 +1,269 @@
+---
+// Site search in plain JavaScript (no React): the header search box and the full search panel (Ctrl K, or the
+// header's search links marked [data-search-open]). The search data is written into the page as JSON at build time.
+// Render once per page. The header field is SearchBox.astro.
+import { SEARCH_ITEMS } from '../../data/search-items';
+import { SEARCH_ICON_PATHS } from '../../data/search-icons';
+const svg = (k: string, s = 16) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SEARCH_ICON_PATHS[k]}</svg>`;
+const data = JSON.stringify({ items: SEARCH_ITEMS, icons: SEARCH_ICON_PATHS }).replace(/</g, '\\u003c');
+---
+<script type="application/json" id="search-data" set:html={data} />
+<dialog class="cp" data-cp data-theme="becci" aria-label="Search BECCI">
+  <div class="cp__card relative w-full max-w-2xl overflow-hidden rounded-2xl border border-border bg-card text-foreground" data-cp-card>
+    <div aria-hidden="true" class="cp__glow pointer-events-none absolute inset-0"></div>
+    <div class="relative flex items-center gap-3 border-b border-border px-4">
+      <span class="text-primary" set:html={svg('search', 20)} />
+      <input role="combobox" aria-expanded="true" aria-controls="cp-list" aria-label="Search pages and schemes" data-cp-input
+        placeholder="Search pages, schemes and opportunities" autocomplete="off" spellcheck="false"
+        class="h-14 min-w-0 flex-1 bg-transparent font-sans text-base text-foreground outline-none placeholder:text-muted-foreground" />
+      <kbd class="rounded-md border border-border px-1.5 py-0.5 font-sans text-[11px] font-semibold text-muted-foreground">Esc</kbd>
+      <span aria-hidden="true" class="cp__line absolute bottom-0 left-0 h-0.5" data-cp-line></span>
+    </div>
+    <div class="relative grid sm:grid-cols-[1.15fr_1fr]">
+      <ul role="listbox" id="cp-list" aria-label="Results" class="m-0 max-h-[22rem] list-none overflow-y-auto p-2" data-cp-list></ul>
+      <div class="cp__pv relative hidden border-l border-border p-4 sm:block" data-cp-preview></div>
+    </div>
+    <div class="relative flex items-center justify-between border-t border-border px-4 py-2.5 text-xs text-muted-foreground">
+      <span aria-live="polite" data-cp-count></span>
+      <span class="flex items-center gap-3" aria-hidden="true">
+        <span class="flex items-center gap-1"><kbd class="cp__key" data-key="up" set:html={svg('up', 12)} /><kbd class="cp__key" data-key="down" set:html={svg('down', 12)} />move</span>
+        <span class="flex items-center gap-1"><kbd class="cp__key" data-key="enter" set:html={svg('enter', 12)} />open</span>
+      </span>
+    </div>
+  </div>
+</dialog>
+
+<style is:global>
+  .cp { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 9vh 16px 0; border: 0; background: transparent; overflow: auto; }
+  .cp:not([open]) { display: none; }
+  .cp[open] { display: grid; justify-items: center; align-items: start; }
+  .cp::backdrop { background: rgb(6 22 56 / 55%); backdrop-filter: blur(12px); }
+  .cp[open]::backdrop { animation: cp-fade 180ms ease-out; }
+  .cp__card { box-shadow: 0 50px 100px -30px rgba(8, 26, 53, 0.55), 0 0 0 1px color-mix(in oklab, var(--primary) 10%, transparent); transform-origin: 50% 0; }
+  .cp[open] .cp__card { animation: cp-in 380ms cubic-bezier(0.2, 1.2, 0.3, 1); }
+  .cp__glow { background: radial-gradient(280px circle at var(--gx, -300px) var(--gy, -300px), color-mix(in oklab, #c8d2e4 16%, transparent), transparent 70%); }
+  .cp__line { width: 0; opacity: 0; background: linear-gradient(120deg, #061638, #0A2352 45%, #16336b); }
+  .cp__line[data-on] { animation: cp-line 600ms ease-out forwards; }
+  .cp__key { display: grid; place-items: center; height: 24px; min-width: 24px; padding: 0 6px; border-radius: 6px; border: 1px solid var(--border); background: var(--background); color: var(--muted-foreground); box-shadow: 0 2px 0 var(--border); transition: transform 80ms, box-shadow 80ms; }
+  .cp__key[data-down] { transform: translateY(2px); box-shadow: none; }
+  .cp__grp { position: sticky; top: 0; z-index: 1; margin: 0; padding: 8px 12px 4px; background: color-mix(in oklab, #fff 90%, transparent); backdrop-filter: blur(8px); color: var(--muted-foreground); font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+  .cp__opt { position: relative; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 6px 12px; border-radius: 12px; font-size: 14px; cursor: pointer; animation: cp-row 320ms cubic-bezier(0.2, 1, 0.3, 1) backwards; animation-delay: calc(var(--i, 0) * 20ms); }
+  .cp__opt[aria-selected='true'] { background: var(--muted); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--primary) 30%, transparent); }
+  .cp__opt[aria-selected='true']::before { content: ''; position: absolute; inset: 8px auto 8px 0; width: 4px; border-radius: 99px; background: linear-gradient(120deg, #061638, #0A2352 45%, #16336b); }
+  .cp__ic { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border); background: var(--background); color: var(--primary); transition: background 160ms, color 160ms; }
+  .cp__opt[aria-selected='true'] .cp__ic { border-color: transparent; color: #fff; background: linear-gradient(120deg, #061638, #0A2352 45%, #16336b); }
+  .cp__tx { min-width: 0; flex: 1; }
+  .cp__t { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+  .cp__t b { font-weight: 700; color: var(--primary); text-decoration: underline; text-decoration-color: #c8d2e4; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .cp__s { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--muted-foreground); }
+  .cp__none { display: grid; place-items: center; height: 160px; padding: 0 24px; text-align: center; font-size: 14px; color: var(--muted-foreground); }
+  .cp__pv { perspective: 800px; }
+  .cp__pvin { animation: cp-pv 200ms ease-out; }
+  .cp__art { position: relative; display: grid; place-items: center; height: 112px; overflow: hidden; border-radius: 16px; color: #fff; background: linear-gradient(120deg, #061638, #0A2352 45%, #16336b); box-shadow: 0 20px 40px -18px rgba(10, 35, 82, 0.55); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 300ms cubic-bezier(0.2, 1, 0.3, 1); }
+  .cp__art::before { content: ''; position: absolute; left: -24px; top: -32px; width: 112px; height: 112px; border-radius: 50%; background: rgb(255 255 255 / 25%); filter: blur(40px); }
+  .cp__art svg { position: relative; width: 30px; height: 30px; }
+  .cp__h { margin: 12px 0 0; font-size: 16px; font-weight: 700; }
+  .cp__d { margin: 4px 0 0; font-size: 14px; line-height: 1.6; color: var(--muted-foreground); }
+  .cp__dl { margin: 12px 0 0; font-size: 12px; }
+  .cp__dl div { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1px solid color-mix(in oklab, var(--border) 60%, transparent); }
+  .cp__dl dt { color: var(--muted-foreground); }
+  .cp__dl dd { margin: 0; text-align: right; font-weight: 600; }
+  @keyframes cp-fade { from { opacity: 0; } }
+  @keyframes cp-in { from { opacity: 0; transform: perspective(1000px) translateY(-24px) scale(0.9) rotateX(12deg); } }
+  @keyframes cp-row { from { opacity: 0; transform: translateX(-14px); } }
+  @keyframes cp-pv { from { opacity: 0; transform: translateY(14px); filter: blur(6px); } }
+  @keyframes cp-line { from { width: 0; opacity: 1; } to { width: 100%; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .cp[open] .cp__card, .cp__opt, .cp__pvin, .cp__line[data-on] { animation: none; }
+    .cp__glow { display: none; }
+    .cp__art { transform: none; }
+  }
+</style>
+
+<script>
+  // The site's one script file: search, plus the opportunity Finder and detail-page code (each runs only where its
+  // markup is on the page). Every other page script is small and written into the HTML.
+  import '../../scripts/finder';
+  import '../../scripts/listing';
+  type Item = { id: string; group: string; title: string; subtitle?: string; icon: string; keywords?: string; href: string; desc?: string; details?: [string, string][] };
+  const raw = document.getElementById('search-data')?.textContent;
+  const { items, icons } = raw ? (JSON.parse(raw) as { items: Item[]; icons: Record<string, string> }) : { items: [], icons: {} };
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  const ico = (k: string, s = 16) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[k] ?? ''}</svg>`;
+  const go = (it?: Item) => { if (it) window.location.href = it.href; };
+
+  /** Subsequence match. Returns the matched indexes and a score (lower is better), or null. */
+  const fuzzy = (text: string, q: string): { idx: number[]; score: number } | null => {
+    if (!q) return { idx: [], score: 0 };
+    const t = text.toLowerCase(), s = q.toLowerCase();
+    const at = t.indexOf(s);
+    if (at >= 0) return { idx: Array.from({ length: s.length }, (_, i) => at + i), score: at * 0.5 };
+    const idx: number[] = [];
+    let j = 0;
+    for (let i = 0; i < t.length && j < s.length; i++) if (t[i] === s[j]) { idx.push(i); j++; }
+    return j < s.length ? null : { idx, score: 20 + idx[idx.length - 1] - idx[0] };
+  };
+  const lit = (text: string, idx: number[]) => {
+    if (!idx.length) return esc(text);
+    const set = new Set(idx);
+    return Array.from(text).map((c, i) => (set.has(i) ? `<b>${esc(c)}</b>` : esc(c))).join('');
+  };
+  type Hit = { it: Item; idx: number[]; score: number };
+  const score = (q: string, extra: (it: Item) => string) => items.map((it) => {
+    const a = fuzzy(it.title, q), b = q ? fuzzy(extra(it), q) : null;
+    return a || b ? { it, idx: a?.idx ?? [], score: a ? a.score : 60 + (b?.score ?? 0) } : null;
+  }).filter(Boolean) as Hit[];
+
+  // ---------- Header search box ----------
+  const RECOMMENDED = ['PMEGP', 'Mudra', 'Scholarships', 'Tenders', 'Jobs', 'Stand-Up India', 'Seed Fund', 'Membership'];
+  const POPULAR = ['schemes', 'membership', 'tenders', 'finance', 'events', 'knowledge'];
+  const form = document.querySelector<HTMLFormElement>('[data-sbx]');
+  const box = form?.querySelector<HTMLInputElement>('.sbx__input');
+  const panel = form?.querySelector<HTMLElement>('[data-sbx-panel]');
+  if (form && box && panel) {
+    let rows: Hit[] = [];
+    let active = -1;
+    const searchAll = (t: string) => { window.location.href = `/opportunities?q=${encodeURIComponent(t)}`; };
+    const compute = () => {
+      const term = box.value.trim();
+      if (!term) return POPULAR.map((id) => items.find((i) => i.id === id)).filter(Boolean).map((it) => ({ it: it as Item, idx: [], score: 0 }));
+      const hits = score(term, (it) => `${it.subtitle ?? ''} ${it.keywords ?? ''}`);
+      // Prefer whole-word style matches (the text contains what you typed); fall back to looser matches.
+      const exact = hits.filter((h) => `${h.it.title} ${h.it.subtitle ?? ''} ${h.it.keywords ?? ''}`.toLowerCase().includes(term.toLowerCase()));
+      return (exact.length ? exact : hits).sort((x, y) => x.score - y.score).slice(0, 7);
+    };
+    const setActive = (i: number) => {
+      active = i;
+      panel.querySelectorAll('[role="option"]').forEach((li, j) => li.setAttribute('aria-selected', String(j === i)));
+      if (i >= 0) box.setAttribute('aria-activedescendant', `sbx-o-${i}`); else box.removeAttribute('aria-activedescendant');
+    };
+    const render = () => {
+      const term = box.value.trim();
+      rows = compute();
+      const mag = ico('search', 14);
+      panel.innerHTML = `${term ? '' : `<div class="sbx__sec"><p class="sbx__h">Recommended searches</p><ul class="sbx__chips">${RECOMMENDED.map((r) => `<li><button type="button" data-rec="${esc(r)}">${mag}${esc(r)}</button></li>`).join('')}</ul></div>`}
+        <div class="sbx__sec"><p class="sbx__h">${term ? 'Suggestions' : 'Popular pages'}</p><ul class="sbx__list" id="sbx-list" role="listbox">${rows.map((r, i) => `<li id="sbx-o-${i}" role="option" aria-selected="false" data-i="${i}"><a href="${esc(r.it.href)}"><span class="sbx__ri">${ico(r.it.icon)}</span><span class="sbx__rt"><span class="sbx__t">${lit(r.it.title, r.idx)}</span>${r.it.subtitle ? `<span class="sbx__s">${esc(r.it.subtitle)}</span>` : ''}</span><span class="sbx__g">${esc(r.it.group)}</span></a></li>`).join('')}${term && !rows.length ? `<li class="sbx__none">No page or scheme matches “${esc(term)}”.</li>` : ''}</ul></div>
+        ${term ? `<button type="button" class="sbx__all" data-all>${mag}Search all opportunities for “${esc(term)}”</button>` : ''}`;
+      setActive(-1);
+    };
+    const show = (on: boolean) => {
+      panel.hidden = !on;
+      form.toggleAttribute('data-open', on);
+      box.setAttribute('aria-expanded', String(on));
+      if (on) render();
+    };
+    box.addEventListener('focus', () => show(true));
+    box.addEventListener('input', () => show(true));
+    box.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); if (panel.hidden) show(true); setActive(Math.min(rows.length - 1, active + 1)); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(Math.max(-1, active - 1)); }
+      else if (e.key === 'Escape') { show(false); box.blur(); }
+    });
+    panel.addEventListener('mouseover', (e) => { const li = (e.target as Element).closest<HTMLElement>('[role="option"]'); if (li) setActive(Number(li.dataset.i)); });
+    panel.addEventListener('click', (e) => {
+      const t = e.target as Element;
+      const rec = t.closest<HTMLElement>('[data-rec]');
+      if (rec) { box.value = rec.dataset.rec!; box.focus(); render(); return; }
+      if (t.closest('[data-all]')) searchAll(box.value.trim());
+    });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (active >= 0) return go(rows[active]?.it);
+      if (box.value.trim()) searchAll(box.value.trim());
+    });
+    document.addEventListener('pointerdown', (e) => { if (!form.contains(e.target as Node)) show(false); });
+  }
+
+  // ---------- Full search panel ----------
+  const dlg = document.querySelector<HTMLDialogElement>('[data-cp]')!;
+  const card = dlg.querySelector<HTMLElement>('[data-cp-card]')!;
+  const input = dlg.querySelector<HTMLInputElement>('[data-cp-input]')!;
+  const list = dlg.querySelector<HTMLElement>('[data-cp-list]')!;
+  const preview = dlg.querySelector<HTMLElement>('[data-cp-preview]')!;
+  const count = dlg.querySelector<HTMLElement>('[data-cp-count]')!;
+  const line = dlg.querySelector<HTMLElement>('[data-cp-line]')!;
+  let flat: Hit[] = [];
+  let cur = 0;
+  let returnTo: HTMLElement | null = null;
+
+  const paintPreview = () => {
+    const it = flat[cur]?.it;
+    preview.innerHTML = it ? `<div class="cp__pvin"><div class="cp__art">${ico(it.icon, 30)}</div><h3 class="cp__h">${esc(it.title)}</h3><p class="cp__d">${esc(it.desc ?? it.subtitle ?? 'Press Enter to open.')}</p>${it.details ? `<dl class="cp__dl">${it.details.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}</div>` : '';
+  };
+  const select = (i: number, scroll = true) => {
+    if (i === cur && list.querySelector(`[data-i="${i}"][aria-selected="true"]`)) return;
+    cur = i;
+    list.querySelectorAll<HTMLElement>('[role="option"]').forEach((li) => li.setAttribute('aria-selected', String(Number(li.dataset.i) === i)));
+    const el = list.querySelector<HTMLElement>(`[data-i="${i}"]`);
+    if (el) { input.setAttribute('aria-activedescendant', el.id); if (scroll) el.scrollIntoView({ block: 'nearest' }); }
+    paintPreview();
+  };
+  const renderPanel = () => {
+    const q = input.value;
+    const hits = score(q, (it) => `${it.subtitle ?? ''} ${it.keywords ?? ''} ${it.group}`);
+    if (q) hits.sort((x, y) => x.score - y.score);
+    const groups: { name: string; rows: Hit[] }[] = [];
+    for (const h of hits) {
+      let g = groups.find((x) => x.name === h.it.group);
+      if (!g) groups.push((g = { name: h.it.group, rows: [] }));
+      g.rows.push(h);
+    }
+    flat = groups.flatMap((g) => g.rows);
+    let n = -1;
+    list.innerHTML = flat.length
+      ? groups.map((g) => `<li role="presentation"><p class="cp__grp">${esc(g.name)}</p><ul role="group" aria-label="${esc(g.name)}" class="m-0 list-none p-0">${g.rows.map(({ it, idx }) => { n++; return `<li id="cp-o-${esc(it.id)}" data-i="${n}" role="option" aria-selected="false" class="cp__opt" style="--i:${Math.min(n, 8)}"><span class="cp__ic">${ico(it.icon)}</span><span class="cp__tx"><span class="cp__t">${lit(it.title, idx)}</span>${it.subtitle ? `<span class="cp__s">${esc(it.subtitle)}</span>` : ''}</span></li>`; }).join('')}</ul></li>`).join('')
+      : `<li class="cp__none">Nothing matches “${esc(q)}”. Try fewer letters.</li>`;
+    count.textContent = `${flat.length} ${flat.length === 1 ? 'result' : 'results'}`;
+    cur = -1;
+    select(0);
+    line.removeAttribute('data-on');
+    if (q) { void line.offsetWidth; line.setAttribute('data-on', ''); }
+  };
+  const openPanel = () => {
+    if (dlg.open) return;
+    const el = document.activeElement;
+    returnTo = el instanceof HTMLElement && el !== document.body ? el : null;
+    // The mobile menu is a modal dialog; close it so the panel is the only one open.
+    document.querySelectorAll<HTMLDialogElement>('dialog[open]').forEach((d) => d !== dlg && d.close());
+    input.value = '';
+    renderPanel();
+    dlg.showModal();
+    input.focus();
+  };
+  const closePanel = () => { dlg.close(); };
+  dlg.addEventListener('close', () => { returnTo?.focus(); });
+  dlg.addEventListener('click', (e) => { if (!card.contains(e.target as Node)) closePanel(); });
+  input.addEventListener('input', renderPanel);
+  const flash = (k: string) => { const el = dlg.querySelector(`[data-key="${k}"]`); el?.setAttribute('data-down', ''); setTimeout(() => el?.removeAttribute('data-down'), 140); };
+  dlg.addEventListener('keydown', (e) => {
+    const n = Math.max(1, flat.length);
+    if (e.key === 'ArrowDown') { e.preventDefault(); select((cur + 1) % n); flash('down'); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); select((cur - 1 + n) % n); flash('up'); }
+    else if (e.key === 'Home' && e.target !== input) { e.preventDefault(); select(0); }
+    else if (e.key === 'End' && e.target !== input) { e.preventDefault(); select(Math.max(0, flat.length - 1)); }
+    else if (e.key === 'Enter') { e.preventDefault(); flash('enter'); go(flat[cur]?.it); }
+    else if (e.key === 'Tab') { e.preventDefault(); input.focus(); }
+  });
+  list.addEventListener('mousemove', (e) => { const li = (e.target as Element).closest<HTMLElement>('[role="option"]'); if (li) select(Number(li.dataset.i), false); });
+  list.addEventListener('click', (e) => { const li = (e.target as Element).closest<HTMLElement>('[role="option"]'); if (li) go(flat[Number(li.dataset.i)]?.it); });
+  // Light that follows the cursor, and a slight tilt on the preview art.
+  card.addEventListener('pointermove', (e) => { const b = card.getBoundingClientRect(); card.style.setProperty('--gx', `${e.clientX - b.left}px`); card.style.setProperty('--gy', `${e.clientY - b.top}px`); });
+  preview.addEventListener('pointermove', (e) => { const b = preview.getBoundingClientRect(); preview.style.setProperty('--ry', `${((e.clientX - b.left) / b.width - 0.5) * 20}deg`); preview.style.setProperty('--rx', `${(0.5 - (e.clientY - b.top) / b.height) * 16}deg`); });
+  preview.addEventListener('pointerleave', () => { preview.style.removeProperty('--rx'); preview.style.removeProperty('--ry'); });
+
+  // Header search links open the panel (they go to /opportunities when JavaScript is off).
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element | null)?.closest?.('[data-search-open]');
+    if (!a || (e as MouseEvent).metaKey || (e as MouseEvent).ctrlKey || (e as MouseEvent).shiftKey || (e as MouseEvent).button !== 0) return;
+    e.preventDefault();
+    openPanel();
+  });
+  // Ctrl K / ⌘K: focuses the header search box when it is on screen, otherwise toggles the panel.
+  window.addEventListener('keydown', (e) => {
+    if (!(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== 'k') return;
+    e.preventDefault();
+    if (dlg.open) return closePanel();
+    if (box && box.offsetParent) { box.focus(); return; }
+    openPanel();
+  });
+</script>

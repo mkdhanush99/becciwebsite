@@ -1,0 +1,13 @@
+---
+// Header search field. Its behaviour lives in SiteSearch.astro (one script for the box and the panel).
+import { SEARCH_ICON_PATHS } from '../../data/search-icons';
+const mag = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SEARCH_ICON_PATHS.search}</svg>`;
+---
+<form class="sbx" role="search" action="/opportunities" method="get" data-sbx>
+    <label for="sbx-q" class="visually-hidden">Search BECCI</label>
+    <span class="sbx__icon" set:html={mag} />
+    <input id="sbx-q" name="q" type="search" autocomplete="off" spellcheck="false" class="sbx__input"
+      placeholder="Search schemes, tenders, pages…" role="combobox" aria-expanded="false" aria-controls="sbx-list" aria-autocomplete="list" />
+    <kbd class="sbx__kbd" aria-hidden="true">Ctrl K</kbd>
+    <div class="sbx__panel" hidden data-sbx-panel></div>
+  </form>

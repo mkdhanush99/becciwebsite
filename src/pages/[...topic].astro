@@ -23,18 +23,24 @@ const others = tp ? siblings.filter((x) => x !== tp) : siblings;
 const isIndex = !tp;
 const title = tp ? tp.title : sec.name;
 const lede = tp ? tp.lede : sec.intro;
-const tone = sec.status === 'live' ? 'notice--info' : 'notice--warn';
-const lead = sec.status === 'live' ? 'What is here today.' : sec.status === 'planned' ? 'Not available yet.' : 'Nothing published yet.';
+const status = tp?.status ?? sec.status;
+const note = tp?.note ?? sec.note;
+const statusText = tp?.statusText ?? sec.statusText;
+const cta = tp?.cta ?? sec.cta;
+// A page with its own subheadings (Final Header document) lists them; otherwise the section's outline is used.
+const outline: [string, string][] = tp?.outline ? tp.outline.map((h) => { const i = h.indexOf(': '); return i > 0 ? [h.slice(0, i), h.slice(i + 2)] : [h, '']; }) : sec.outline;
+const tone = status === 'live' ? 'notice--info' : 'notice--warn';
+const lead = status === 'live' ? 'What is here today.' : status === 'planned' ? 'Not available yet.' : 'Nothing published yet.';
 const crumbs = isIndex ? [{ label: sec.name }] : [{ label: sec.name, href: sec.base }, { label: tp!.title }];
 const portals = tp?.portals ?? (isIndex ? [...new Map(siblings.flatMap((x) => x.portals ?? []).map((p) => [p.name, p])).values()] : []);
 ---
-<Base title={title} description={`${lede} ${sec.status === 'live' ? '' : sec.note + '.'}`.trim()}>
-  <PageHero tone={sec.tone} icon={sec.icon} note={sec.note} title={title} lede={lede} crumbs={crumbs} />
+<Base title={title} description={`${lede} ${status === 'live' ? '' : note + '.'}`.trim()}>
+  <PageHero tone={sec.tone} icon={sec.icon} note={note} title={title} lede={lede} crumbs={crumbs} />
 
   <section class="section"><div class="wrap two-col">
     <div class="tp-side">
-      <p class={`notice ${tone}`}><strong>{lead}</strong> {sec.statusText}</p>
-      <a class="btn btn--accent tp-cta" href={sec.cta.href}>{sec.cta.label} <span aria-hidden="true">→</span></a>
+      <p class={`notice ${tone}`}><strong>{lead}</strong> {statusText}</p>
+      <a class="btn btn--accent tp-cta" href={cta.href}>{cta.label} <span aria-hidden="true">→</span></a>
       {tp?.links?.length ? <ul class="tp-quick">{tp.links.map((l) => <li><a href={l.href}>{l.label} <span aria-hidden="true">→</span></a></li>)}</ul> : null}
     </div>
     <div>
@@ -61,11 +67,11 @@ const portals = tp?.portals ?? (isIndex ? [...new Map(siblings.flatMap((x) => x.
         </section>
       ) : (
         <section class="tp-block" aria-labelledby="tp-outline">
-          <h2 id="tp-outline">What this page will cover</h2>
-          <p class="muted">{sec.status === 'live' ? 'Each listing in this category will carry:' : 'Once BECCI publishes it, this page will carry:'}</p>
-          <ol class="tp-outline">{sec.outline.map(([h, d], i) => <li><span class="tp-outline__n">{String(i + 1).padStart(2, '0')}</span><span><strong>{h}</strong><span>{d}</span></span></li>)}</ol>
-          {sec.status !== 'live' && portals.length === 0 && (
-            <Pending label={sec.note} icon={sec.icon} action={{ label: sec.cta.label, href: sec.cta.href }}>Details are added here as soon as BECCI confirms them. Nothing on this page is an offer until it is listed.</Pending>
+          <h2 id="tp-outline">{tp?.outline ? 'What this page covers' : 'What this page will cover'}</h2>
+          {!tp?.outline && <p class="muted">{status === 'live' ? 'Each listing in this category will carry:' : 'Once BECCI publishes it, this page will carry:'}</p>}
+          <ol class="tp-outline">{outline.map(([h, d], i) => <li><span class="tp-outline__n">{String(i + 1).padStart(2, '0')}</span><span><strong>{h}</strong>{d && <span>{d}</span>}</span></li>)}</ol>
+          {status !== 'live' && portals.length === 0 && (
+            <Pending label={note} icon={sec.icon} action={{ label: cta.label, href: cta.href }}>Details are added here as soon as BECCI confirms them. Nothing on this page is an offer until it is listed.</Pending>
           )}
         </section>
       )}

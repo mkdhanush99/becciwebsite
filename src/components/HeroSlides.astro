@@ -1,8 +1,8 @@
 ---
 // Homepage hero slider. Slide 1 is the BECCI hero (the slot); the client's scheme banners follow (Dec 2026).
 // Banner images load only after the page has loaded, so the hero stays first. Without JavaScript only the hero shows.
-// Autoplay pauses on hover, on keyboard focus, when the tab is hidden, and with the pause button;
-// with reduced motion it never autoplays and slides fade instead of sliding.
+// Autoplay runs even under the mouse; it holds on keyboard focus, when the tab is hidden, and with the pause button;
+// with reduced motion slides fade instead of sliding.
 type Banner = { key: string; label: string; href: string; cta: string; alt: string };
 const banners: Banner[] = [
   { key: 'ap', label: 'Andhra Pradesh MSME schemes', href: '/schemes', cta: 'Explore schemes',
@@ -17,11 +17,11 @@ const names = ['BECCI', ...banners.map((b) => b.label)];
 ---
 <div class="hs" data-hs aria-roledescription="carousel" aria-label="Highlights" role="region">
   <div class="hs__track" data-hs-track aria-live="off">
-    <div class="hs__slide hs__slide--hero" data-hs-slide data-dwell="10000" role="group" aria-roledescription="slide" aria-label={`1 of ${total}: BECCI`}>
+    <div class="hs__slide hs__slide--hero" data-hs-slide data-dwell="7000" role="group" aria-roledescription="slide" aria-label={`1 of ${total}: BECCI`}>
       <slot />
     </div>
     {banners.map((b, i) => (
-      <div class="hs__slide hs__slide--banner" data-hs-slide data-dwell="7000" role="group" aria-roledescription="slide" aria-label={`${i + 2} of ${total}: ${b.label}`} hidden>
+      <div class="hs__slide hs__slide--banner" data-hs-slide data-dwell="5000" role="group" aria-roledescription="slide" aria-label={`${i + 2} of ${total}: ${b.label}`} hidden>
         <img class="hs__bg" data-srcset={`/images/banners/${b.key}-960.webp 960w`} sizes="100vw" alt="" aria-hidden="true" width="1920" height="745" decoding="async" />
         <a class="hs__frame" href={b.href}>
           <img data-srcset={`/images/banners/${b.key}-960.webp 960w, /images/banners/${b.key}-1280.webp 1280w, /images/banners/${b.key}-1920.webp 1920w`}
@@ -63,7 +63,7 @@ const names = ['BECCI', ...banners.map((b) => b.label)];
     const track = root.querySelector<HTMLElement>('[data-hs-track]')!;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const n = slides.length;
-    let cur = 0, busy = false, paused = reduce, hold = 0, timer = 0, started = 0, left = 0;
+    let cur = 0, busy = false, paused = false, hold = 0, timer = 0, started = 0, left = 0;
 
     root.classList.add('is-js');
     root.querySelectorAll<HTMLElement>('[data-hs-bar]').forEach((el) => (el.hidden = false));
@@ -145,8 +145,6 @@ const names = ['BECCI', ...banners.map((b) => b.label)];
     // Hold while someone is reading: pointer over the slider, keyboard focus inside it, or the tab in the background.
     const holdOn = () => { if (!hold++) stop(); };
     const holdOff = () => { if (hold && !--hold) resume(); };
-    root.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') holdOn(); });
-    root.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') holdOff(); });
     root.addEventListener('focusin', (e) => { if ((e.target as HTMLElement).matches(':focus-visible') && !root.dataset.kb) { root.dataset.kb = '1'; holdOn(); } });
     root.addEventListener('focusout', (e) => { if (!root.contains(e.relatedTarget as Node) && root.dataset.kb) { delete root.dataset.kb; holdOff(); } });
     document.addEventListener('visibilitychange', () => (document.hidden ? holdOn() : holdOff()));
