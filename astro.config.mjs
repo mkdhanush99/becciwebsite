@@ -28,6 +28,6 @@ export default defineConfig({
   site: 'https://becci.in',
   trailingSlash: 'ignore',
   build: { format: 'directory' },
-  integrations: [clientScripts, sitemap({ filter: (page) => !page.includes('/404') && !schemeCopies.has(page) })],
+  integrations: [clientScripts, sitemap({ lastmod: new Date(), filter: (page) => !page.includes('/404') && !schemeCopies.has(page) })],
   vite: { plugins: [tailwindcss()] },
 });
