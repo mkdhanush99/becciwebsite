@@ -82,7 +82,14 @@ const isTab = (t: { href: string; also?: string[] }) => [t.href, ...(t.also ?? [
 <SiteSearch />
 <script>
   const header = document.querySelector('[data-header]');
-  const onScroll = () => header?.toggleAttribute('data-scrolled', window.scrollY > 8);
+  // Two thresholds, not one: the scrolled look switches on past 24px and off only near the top,
+  // so small scroll adjustments around one line never toggle it back and forth.
+  let scrolled = false;
+  const onScroll = () => {
+    const y = window.scrollY;
+    const next = scrolled ? y > 4 : y > 24;
+    if (next !== scrolled) { scrolled = next; header?.toggleAttribute('data-scrolled', next); }
+  };
   onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
 
   // Tab hover cards: open on mouse hover (with a short intent delay) or ArrowDown; close on leave,

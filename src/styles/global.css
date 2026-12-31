@@ -171,8 +171,8 @@ ul, ol { padding-left: 1.2em; }
 /* ───────────── Header (Tines-pattern: wordmark, centred capsule, actions) ───────────── */
 .site-header { position: sticky; top: 0; z-index: 50; background: rgb(247 245 239 / 90%); backdrop-filter: saturate(140%) blur(10px); border-bottom: 1px solid transparent; transition: border-color var(--dur), background var(--dur); }
 .site-header[data-scrolled] { border-bottom-color: rgb(8 26 53 / 8%); background: rgb(247 245 239 / 96%); }
-.site-header__bar { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); min-height: 68px; transition: min-height var(--dur) var(--ease); }
-.site-header[data-scrolled] .site-header__bar { min-height: 58px; }
+.site-header__bar { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); min-height: 68px; }
+/* The header keeps one height when scrolled: a shorter header would pull the page up past the scroll trigger and make it flicker. */
 .brand { display: inline-flex; align-items: center; gap: var(--s-3); text-decoration: none; color: var(--midnight); }
 .brand:hover { color: var(--midnight); text-decoration: none; }
 .brand__word { font: 700 1.625rem/1 var(--font-display); letter-spacing: 0.04em; }
