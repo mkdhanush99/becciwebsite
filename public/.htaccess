@@ -21,12 +21,16 @@ RewriteRule ^index\.html$ https://becci.in/ [R=301,L]
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
-  # Point agents at the site summary and the Markdown copy of each page (RFC 8288)
-  Header always set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
+  # Point agents at the site summary and the sitemap (RFC 8288); each page links its own Markdown copy in its head
+  Header always set Link "</llms.txt>; rel=describedby; type=text/plain, </sitemap.xml>; rel=sitemap"
   # The same address answers with HTML or Markdown, so caches must keep them apart
   Header always merge Vary "Accept"
 </IfModule>
+AddType "text/markdown; charset=utf-8" .md
 <FilesMatch "\.md$">
   ForceType "text/markdown; charset=utf-8"
-  Header set X-Robots-Tag "noindex"
+  <IfModule mod_headers.c>
+    Header always set Content-Type "text/markdown; charset=utf-8"
+    Header always set X-Robots-Tag "noindex"
+  </IfModule>
 </FilesMatch>
